@@ -1,0 +1,112 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { PLATFORMS, SERVICES_SECTION } from "../_config/platforms";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+/** Figma SMM Panel Services 1:9696 — platform pills switch the showcase panel. */
+export function ServicesTabs() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = PLATFORMS[activeIndex] ?? PLATFORMS[0];
+
+  return (
+    <section id="services" className="relative overflow-hidden">
+      <Image src={SERVICES_SECTION.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-purple-950/40" />
+
+      <div className="container-x relative py-24">
+        <SectionHeading
+          eyebrow={SERVICES_SECTION.eyebrow}
+          title={
+            <>
+              {SERVICES_SECTION.titleBefore}{" "}
+              <span className="text-primary-light">{SERVICES_SECTION.titleAccent}</span>{" "}
+              {SERVICES_SECTION.titleAfter}
+            </>
+          }
+          description={SERVICES_SECTION.description}
+        />
+
+        <Reveal delayMs={100}>
+          <div
+            role="tablist"
+            aria-label="SMM platforms"
+            className="mt-12 flex flex-wrap justify-center gap-3"
+          >
+            {PLATFORMS.map((platform, index) => {
+              const selected = index === activeIndex;
+              return (
+                <button
+                  key={platform.slug}
+                  type="button"
+                  role="tab"
+                  id={`platform-tab-${platform.slug}`}
+                  aria-selected={selected}
+                  aria-controls="platform-panel"
+                  onClick={() => setActiveIndex(index)}
+                  className={`inline-flex h-14 items-center gap-2.5 rounded-xl border px-6 text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
+                    selected
+                      ? "btn-linear-gradient border-transparent text-white"
+                      : "border-primary/40 bg-black/30 text-white backdrop-blur hover:border-primary hover:bg-primary/10"
+                  }`}
+                >
+                  <Image
+                    src={platform.iconSrc}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-6 w-6 object-contain"
+                  />
+                  {platform.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            id="platform-panel"
+            role="tabpanel"
+            aria-labelledby={`platform-tab-${active.slug}`}
+            className="relative mt-10 overflow-hidden rounded-3xl border border-primary/40"
+          >
+            <Image
+              src={SERVICES_SECTION.panelBgSrc}
+              alt=""
+              fill
+              sizes="1400px"
+              className="object-cover"
+            />
+            <div className="relative grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-2">
+              <Image
+                key={active.slug}
+                src={active.panelArtSrc}
+                alt={`${active.label} SMM panel illustration`}
+                width={700}
+                height={520}
+                className="mx-auto max-h-105 w-full object-contain"
+              />
+              <div>
+                <h3 className="text-2xl font-semibold text-primary-light">{active.panelTitle}</h3>
+                <p className="mt-4 max-w-150 text-4 leading-[1.6] font-medium text-white/90">
+                  {active.panelBody}
+                </p>
+                <Button href="#services" className="mt-7">
+                  {active.ctaLabel} <span aria-hidden="true">↗</span>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <Button href={SERVICES_SECTION.viewMoreCta.href}>
+              {SERVICES_SECTION.viewMoreCta.label} <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

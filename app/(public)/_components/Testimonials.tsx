@@ -1,0 +1,125 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { TESTIMONIALS, TESTIMONIALS_SECTION } from "../_config/feedback";
+import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+function Stars() {
+  return (
+    <span role="img" className="flex gap-1 text-primary-light" aria-label="Rated 5 out of 5 stars">
+      {["1", "2", "3", "4", "5"].map((key) => (
+        <svg
+          key={key}
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-4 w-4"
+          fill="currentColor"
+        >
+          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+/** Figma Client Feedback 1:11445 — scroll-snap carousel with synced progress bar. */
+export function Testimonials() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  const onScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const max = track.scrollWidth - track.clientWidth;
+    setProgress(max > 0 ? track.scrollLeft / max : 0);
+  }, []);
+
+  const scrollByCard = useCallback((direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * 534, behavior: "smooth" });
+  }, []);
+
+  return (
+    <section id="testimonials" className="relative overflow-hidden">
+      <div className="pt-24 pb-10">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow={TESTIMONIALS_SECTION.eyebrow}
+            title={
+              <>
+                {TESTIMONIALS_SECTION.titleLine1}{" "}
+                <span className="text-primary-light">{TESTIMONIALS_SECTION.titleLine2}</span>
+              </>
+            }
+            description={TESTIMONIALS_SECTION.description}
+          />
+        </div>
+      </div>
+
+      <Reveal>
+        <div
+          role="region"
+          ref={trackRef}
+          onScroll={onScroll}
+          aria-label="Client testimonials carousel"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {TESTIMONIALS.map((item) => (
+            <figure key={item.id} className="w-[85vw] max-w-127.5 shrink-0 snap-center">
+              <blockquote className="relative rounded-2xl border border-white/15 bg-panel/90 p-7 after:absolute after:-bottom-2.5 after:left-1/2 after:h-5 after:w-5 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-white/15 after:bg-panel">
+                <Stars />
+                <p className="mt-5 min-h-30 text-sm leading-5.25 text-white/85">{item.quote}</p>
+              </blockquote>
+              <figcaption className="mt-7 flex items-center justify-center gap-3">
+                {/* Initials avatar fallback until Figma avatar exports land (429) */}
+                <span
+                  aria-hidden="true"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-linear-to-b from-primary-light to-primary-deep text-base font-bold text-white"
+                >
+                  {item.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .slice(0, 2)
+                    .join("")}
+                </span>
+                <span className="text-left">
+                  <span className="block text-base font-semibold text-primary-light">
+                    {item.name}
+                  </span>
+                  <span className="block text-sm text-white/70">{item.role}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="container-x mt-6 flex items-center gap-5 pb-24">
+          <button
+            type="button"
+            aria-label="Previous testimonials"
+            onClick={() => scrollByCard(-1)}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            ‹
+          </button>
+          <div aria-hidden="true" className="relative h-1.5 flex-1 rounded-full bg-white/15">
+            <div
+              className="absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border-2 border-black bg-linear-to-b from-primary-light to-primary-deep shadow-sm"
+              style={{ left: `calc(${Math.round(progress * 100)}% - 8px)` }}
+            />
+          </div>
+          <button
+            type="button"
+            aria-label="Next testimonials"
+            onClick={() => scrollByCard(1)}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            ›
+          </button>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
