@@ -9,7 +9,7 @@ A pixel-matched, responsive and animated recreation of the Inforisen landing pag
 - [Next.js 16](https://nextjs.org) (App Router, statically prerendered) and React 19
 - Tailwind CSS v4 with design tokens in `app/globals.css`
 - TypeScript (strict), [Biome](https://biomejs.dev) for formatting, linting and import sorting
-- Vitest + Testing Library for unit tests
+- Vitest for unit tests (theme, accordion and number-format logic)
 
 ## Getting started
 
