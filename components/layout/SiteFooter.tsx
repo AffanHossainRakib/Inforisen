@@ -32,19 +32,18 @@ function LinkList({
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-foreground/10 bg-background">
-      <Image
-        src={FOOTER.bgSrc}
-        alt=""
-        fill
-        sizes="1920px"
-        className="object-cover light:opacity-15"
-      />
+      {/* Figma flare 1:12370 (70% opacity): near-black with a warm white→gold→orange glow
+          rising from the bottom centre behind the wordmark. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-background/80 via-background/35 to-background/85"
+        className="absolute inset-0 opacity-70 light:opacity-40"
+        style={{
+          background:
+            "radial-gradient(30% 20% at 50% 100%, #fff7ed 0%, #ffebd4 18%, rgb(255 138 61 / 0.55) 50%, transparent 100%), radial-gradient(75% 60% at 50% 100%, rgb(255 138 61 / 0.25), transparent 80%), radial-gradient(120% 100% at 50% 100%, rgb(255 138 61 / 0.1), transparent 90%)",
+        }}
       />
 
-      <div className="container-x relative pt-20">
+      <div className="container-x relative pt-20 lg:pt-[143px]">
         <div className="flex flex-wrap items-start justify-between gap-8">
           <div>
             {/* Figma logo 1:12514: outlined wordmark, cream→orange stroke, orange glow. */}
@@ -75,7 +74,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-10 border-t border-primary/30 pt-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-14 grid gap-10 border-t border-primary/60 pt-12 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <h3 className="text-lg font-semibold text-primary-light">{FOOTER.addressHeading}</h3>
             <address className="mt-5 text-base leading-6 text-foreground/80 not-italic">
@@ -119,7 +118,7 @@ export function SiteFooter() {
           alt=""
           width={1095}
           height={191}
-          className="absolute top-0 left-[21.5%] w-[57%] drop-shadow-[0_0_8px_#ff8a3d] light:brightness-[.4] light:saturate-200"
+          className="absolute top-0 left-[21.5%] w-[57%] opacity-70 drop-shadow-[0_0_8px_#ff8a3d] light:opacity-100 light:brightness-[.4] light:saturate-200"
         />
         <div className="absolute inset-x-0 top-[34%] bottom-0 bg-[repeating-linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground)_10%,transparent)_0_1px,color-mix(in_srgb,var(--foreground)_3%,transparent)_1px_16.666%)] backdrop-blur-[2px]" />
       </div>

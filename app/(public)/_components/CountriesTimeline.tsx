@@ -12,7 +12,7 @@ export function CountriesTimeline() {
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(farthest-corner_at_100%_99%,rgb(255_138_61/0.3),transparent_50%,rgb(255_138_61/0.3))]"
       />
-      <div className="container-x relative py-24">
+      <div className="container-x relative py-24 lg:pt-[86px] lg:pb-[103px]">
         <SectionHeading
           eyebrow={COUNTRIES_SECTION.eyebrow}
           title={
@@ -41,10 +41,10 @@ export function CountriesTimeline() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-8 left-4 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-background bg-primary shadow-sm md:top-1/2 md:-translate-y-1/2 ${
+                    className={`absolute top-8 left-4 z-10 h-6 w-6 -translate-x-1/2 rounded-full border-2 border-background bg-primary-light shadow-sm md:top-1/2 md:-translate-y-1/2 ${
                       country.side === "left"
-                        ? "md:left-auto md:-right-2 md:translate-x-0"
-                        : "md:-left-2 md:translate-x-0"
+                        ? "md:left-auto md:-right-3 md:translate-x-0"
+                        : "md:-left-3 md:translate-x-0"
                     }`}
                   />
                   {/* Figma: dotted connector from card to dot + orange bracket behind the card. */}
@@ -62,7 +62,7 @@ export function CountriesTimeline() {
                         : "left-12 rounded-l-3xl border-l-2"
                     }`}
                   />
-                  <article className="relative rounded-2xl border border-primary-light/60 bg-[#3a2a22]/80 p-7 light:bg-panel/80 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
+                  <article className="relative rounded-2xl border border-primary-light/60 bg-white/5 p-7 light:bg-panel/80 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
                     <h3 className="text-xl font-semibold text-primary-light">{country.title}</h3>
                     <p className="mt-3 text-sm leading-5.25 font-medium text-foreground/90">
                       {country.body}

@@ -16,7 +16,7 @@ export function AffiliatePanel() {
         fill
         className="pointer-events-none object-cover object-top"
       />
-      <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2">
+      <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:pt-11 lg:pb-[62px]">
         <Reveal>
           <Eyebrow>{AFFILIATE.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

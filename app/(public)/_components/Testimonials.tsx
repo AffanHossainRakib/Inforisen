@@ -48,7 +48,7 @@ export function Testimonials() {
 
   return (
     <section id="testimonials" className="relative overflow-hidden">
-      <div className="pt-24 pb-10">
+      <div className="pt-24 pb-10 lg:pt-4 lg:pb-[34px]">
         <div className="container-x">
           <SectionHeading
             eyebrow={TESTIMONIALS_SECTION.eyebrow}
@@ -74,13 +74,19 @@ export function Testimonials() {
         >
           {TESTIMONIALS.map((item) => (
             <figure key={item.id} className="w-[85vw] max-w-127.5 shrink-0 snap-center">
-              <blockquote className="relative rounded-2xl border border-foreground/15 bg-panel/90 p-7 after:absolute after:-bottom-2.5 after:left-7 after:h-5 after:w-5 after:rotate-45 after:border-r after:border-b after:border-foreground/15 after:bg-panel">
+              {/* Figma Card 1:11467: #1a1a1a fading out by 81%, 1px pale-yellow → clear → orange
+                  border, 20px radius, grey speech tip below. */}
+              <blockquote
+                className="relative rounded-[20px] border border-transparent px-10 pt-12 pb-10 [--tcard:#1a1a1a] light:[--tcard:var(--panel)] after:absolute after:top-full after:left-5 after:h-5.75 after:w-9.5 after:bg-[#8c8c8c]/25 after:[clip-path:polygon(0_0,100%_0,50%_100%)]"
+                style={{
+                  background:
+                    "linear-gradient(to bottom, var(--tcard), transparent 81%) padding-box, linear-gradient(var(--background), var(--background)) padding-box, linear-gradient(to bottom, #fdf5a6, transparent 50%, #ff8a3d) border-box",
+                }}
+              >
                 <Stars />
-                <p className="mt-5 min-h-30 text-sm leading-5.25 text-foreground/85">
-                  {item.quote}
-                </p>
+                <p className="mt-6 min-h-21 text-sm leading-5.25 text-muted">{item.quote}</p>
               </blockquote>
-              <figcaption className="mt-5 flex items-center gap-3.5 pl-2">
+              <figcaption className="mt-8.75 flex items-center gap-3.5 pl-2">
                 <Image
                   src={item.avatarSrc}
                   alt=""
@@ -92,7 +98,7 @@ export function Testimonials() {
                   <span className="block text-base font-semibold text-primary-light">
                     {item.name}
                   </span>
-                  <span className="block text-sm text-foreground/70">{item.role}</span>
+                  <span className="block text-sm text-muted">{item.role}</span>
                 </span>
               </figcaption>
             </figure>

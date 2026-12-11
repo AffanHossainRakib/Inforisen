@@ -27,7 +27,7 @@ export function Hero() {
         className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background/40"
       />
 
-      <div className="container-x relative grid items-center gap-10 pt-36 pb-20 lg:grid-cols-2 lg:pt-44">
+      <div className="container-x relative grid items-center gap-10 pt-36 pb-20 lg:grid-cols-2 lg:pt-34 lg:pb-[99px]">
         <Reveal>
           <Eyebrow sparkle={false}>{HERO.badge}</Eyebrow>
           <h1 className="mt-6 max-w-163.5 font-display text-12 leading-[1.2] font-normal text-foreground">

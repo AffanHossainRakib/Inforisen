@@ -8,7 +8,7 @@ import { SectionHeading } from "./SectionHeading";
 export function BlogCards() {
   return (
     <section id="blogs" className="relative overflow-hidden">
-      <div className="container-x py-24">
+      <div className="container-x py-24 lg:pt-1.5 lg:pb-0">
         <SectionHeading
           eyebrow={BLOGS_SECTION.eyebrow}
           title={

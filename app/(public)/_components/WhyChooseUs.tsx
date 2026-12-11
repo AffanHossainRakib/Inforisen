@@ -7,19 +7,17 @@ import { Reveal } from "./Reveal";
  *  card glow recreated in CSS; the three rating cards are exported Figma renders. */
 export function WhyChooseUs() {
   return (
-    <section
-      id="why-choose-us"
-      className="relative overflow-hidden"
-      style={{
-        background:
-          "conic-gradient(from 200deg at 50% 120%, #ff7700 0deg, #ffb37a 24deg, #e85d04 52deg, #ff8a3d 84deg, #c2410c 120deg, #ff7700 160deg, #7c2d12 200deg, #ff8a3d 250deg, #e85d04 300deg, #ff7700 360deg)",
-      }}
-    >
+    <section id="why-choose-us" className="relative overflow-hidden">
+      {/* Figma Bg-gradient 1:11261: the orange rays sit at 20% opacity over the black page. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background/70"
+        className="absolute inset-0 opacity-20 light:opacity-30"
+        style={{
+          background:
+            "conic-gradient(from 200deg at 50% 120%, #ff7700 0deg, #ffb37a 24deg, #e85d04 52deg, #ff8a3d 84deg, #c2410c 120deg, #ff7700 160deg, #7c2d12 200deg, #ff8a3d 250deg, #e85d04 300deg, #ff7700 360deg)",
+        }}
       />
-      <div className="container-x relative py-24 text-center">
+      <div className="container-x relative py-24 text-center lg:pt-[86px] lg:pb-[102px]">
         <Reveal>
           <Eyebrow>{WHY_CHOOSE_US.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

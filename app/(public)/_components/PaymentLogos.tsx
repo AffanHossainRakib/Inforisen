@@ -39,7 +39,7 @@ function PaymentCard({ card, width, sizes }: { card: Card; width: number; sizes:
 export function PaymentLogos() {
   return (
     <section id="payment-logos" className="relative overflow-hidden">
-      <div className="container-x py-24">
+      <div className="container-x py-24 lg:pt-14 lg:pb-6">
         {/* Figma Pay Station 1:11780: 2px #FF8A3D outlined panel, page-coloured "folder tab" label
             (Verified by + PayStation logo) overlapping the top edge. */}
         <Reveal className="relative mt-16 rounded-[20px] border-2 border-primary-light px-4 pt-12 pb-6 sm:px-10">

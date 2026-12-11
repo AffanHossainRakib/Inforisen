@@ -27,7 +27,7 @@ export function KeyFeatures({ id = "features" }: { id?: string }) {
         aria-hidden="true"
         className="flare pointer-events-none absolute -right-40 bottom-0 h-160 w-160"
       />
-      <div className="container-x relative py-24">
+      <div className="container-x relative py-24 lg:pt-[85px] lg:pb-[275px]">
         <SectionHeading
           eyebrow={KEY_FEATURES_INTRO.eyebrow}
           title={

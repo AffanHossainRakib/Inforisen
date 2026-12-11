@@ -18,7 +18,7 @@ export function WhoCanBenefit() {
         sizes="1920px"
         className="object-cover light:opacity-15"
       />
-      <div className="container-x relative grid items-start gap-12 py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="container-x relative grid items-start gap-12 py-24 lg:pt-[198px] lg:pb-[197px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Reveal>
           <Eyebrow>{BENEFITS.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

@@ -11,7 +11,7 @@ export function IntroPlatform() {
         aria-hidden="true"
         className="flare pointer-events-none absolute top-0 left-1/4 h-96 w-96 -translate-x-1/2"
       />
-      <div className="container-x relative grid items-center gap-10 py-20 lg:grid-cols-2">
+      <div className="container-x relative grid items-center gap-10 py-20 lg:grid-cols-2 lg:pt-[86px]">
         <Reveal>
           <Eyebrow sparkle={false}>{INTRO.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-brand text-9 leading-[1.33] font-medium text-primary-light">

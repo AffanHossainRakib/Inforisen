@@ -12,7 +12,7 @@ export function AdvantagesGrid() {
         aria-hidden="true"
         className="flare pointer-events-none absolute inset-y-0 left-1/2 h-full w-[120%] -translate-x-1/2 opacity-60"
       />
-      <div className="container-x relative py-24">
+      <div className="container-x relative py-24 lg:pt-10 lg:pb-[34px]">
         <SectionHeading
           eyebrow={ADVANTAGES_INTRO.eyebrow}
           title={

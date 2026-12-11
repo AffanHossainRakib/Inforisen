@@ -17,7 +17,7 @@ export function HowItWorks() {
         height={1232}
         className="pointer-events-none absolute top-53 left-1/2 w-350 max-w-none -translate-x-1/2 opacity-10"
       />
-      <div className="container-x relative py-24">
+      <div className="container-x relative py-24 lg:pt-1.5 lg:pb-0">
         <SectionHeading
           eyebrow={HOW_IT_WORKS.eyebrow}
           title={
@@ -29,28 +29,29 @@ export function HowItWorks() {
           }
         />
 
-        <ol className="relative mt-14 grid gap-6 lg:grid-cols-2">
+        {/* Figma Card 1:10554: 654×234 cards (32/40 padding, 20px radius) in a 2-column grid
+            with 60px gaps; a 32px numeral badge overlaps each card's left edge by 16px. */}
+        <ol className="relative mt-15 grid gap-6 lg:grid-cols-2 lg:gap-15">
           {STEPS.map((step, index) => (
             <Reveal key={step.title} delayMs={index * 80}>
-              <li className="relative rounded-2xl border border-foreground/10 bg-panel/90 p-7 backdrop-blur">
+              <li className="relative h-full pl-4">
                 <span
                   aria-hidden="true"
-                  className="absolute top-7 -left-3 flex h-7 w-9 items-center justify-center rounded-md bg-linear-to-b from-primary-light to-primary-deep text-xs font-bold text-white shadow-sm"
+                  className="absolute top-9 left-0 z-10 flex h-8 w-8 items-center justify-center rounded bg-linear-to-b from-primary-light to-primary-deep text-xs font-bold text-white shadow-sm"
                 >
                   {step.numeral}
                 </span>
-                <h3 className="pl-4 text-2xl font-semibold text-foreground">{step.title}</h3>
-                <p className="mt-3 pl-4 text-sm leading-5.25 font-medium text-foreground/75">
-                  {step.body}
-                </p>
-                <div className="mt-6 pl-4">
+                <div className="h-full rounded-[20px] border border-foreground/10 bg-panel/90 px-10 py-8 backdrop-blur">
+                  <h3 className="text-2xl leading-9 font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-3 max-w-137.5 text-sm leading-5.25 font-medium text-foreground/75">
+                    {step.body}
+                  </p>
                   <Button
                     href={step.ctaHref}
                     variant={step.primary ? "primary" : "outline"}
-                    size="sm"
-                    className={`h-11 px-5 ${step.primary ? "" : "text-primary-light!"}`}
+                    className={`mt-6 ${step.primary ? "" : "text-primary-light!"}`}
                   >
-                    {step.primary ? <LockIcon className="h-3.5 w-3.5" /> : null}
+                    {step.primary ? <LockIcon /> : null}
                     {step.ctaLabel}
                   </Button>
                 </div>
@@ -59,7 +60,7 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <Reveal className="mt-12 text-center">
+        <Reveal className="mt-15 text-center">
           <Button href={HOW_IT_WORKS.cta.href}>
             {HOW_IT_WORKS.cta.label} <span aria-hidden="true">↗</span>
           </Button>

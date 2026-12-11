@@ -20,7 +20,7 @@ export function Faq() {
       />
       {/* Figma 1:11642: photo with a solid black fill at 85% on top. */}
       <div aria-hidden="true" className="absolute inset-0 bg-background/85" />
-      <div className="container-x relative grid items-start gap-12 py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="container-x relative grid items-start gap-12 py-24 lg:pt-26 lg:pb-[191px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Reveal>
           <Eyebrow>{FAQ_SECTION.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

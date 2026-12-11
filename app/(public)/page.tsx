@@ -22,15 +22,24 @@ import { WhyChooseUs } from "./_components/WhyChooseUs";
  * Key Features · Story · Advantages · Who Can Benefit · Affiliate · Why Choose Us ·
  * Key Features (again, as in Figma) · Testimonials · Countries · FAQ · Blogs · Payment Logos.
  */
+/** Figma Home leaves a 150px black gap between section groups (desktop design only). */
+function GroupGap() {
+  return <div aria-hidden="true" className="hidden h-[150px] lg:block" />;
+}
+
 export default function HomePage() {
   return (
     <main>
       <Hero />
       <IntroPlatform />
       <StatsCounter />
+      <GroupGap />
       <ServicesTabs />
+      <GroupGap />
       <HowItWorks />
+      <GroupGap />
       <PaymentMethods />
+      <GroupGap />
       <KeyFeatures />
       <StoryBehind />
       <AdvantagesGrid />
@@ -38,11 +47,16 @@ export default function HomePage() {
       <AffiliatePanel />
       <WhyChooseUs />
       <KeyFeatures id="features-more" />
+      <GroupGap />
       <Testimonials />
+      <GroupGap />
       <CountriesTimeline />
       <Faq />
+      <GroupGap />
       <BlogCards />
+      <GroupGap />
       <PaymentLogos />
+      <GroupGap />
     </main>
   );
 }

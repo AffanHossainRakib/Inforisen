@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { Feature } from "../_config/sections";
 
-/** Shared card for Key Features + Advantages grids (promoted on second use). */
+/** Shared card for Key Features + Advantages grids. Figma keeps a "View More Services"
+ *  link in each card but hides it, so none is rendered. */
 export function FeatureCard({
   feature,
   variant = "plain",
@@ -36,12 +37,6 @@ export function FeatureCard({
       </div>
       <h3 className="mt-6 text-xl leading-7.5 font-semibold text-primary-light">{feature.title}</h3>
       <p className="mt-3 text-sm leading-5.25 font-medium text-foreground/75">{feature.body}</p>
-      <a
-        href={feature.linkHref}
-        className="mt-5 inline-flex items-center gap-1.5 text-base font-semibold text-primary-light transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-primary"
-      >
-        View More Services <span aria-hidden="true">↗</span>
-      </a>
     </article>
   );
 }

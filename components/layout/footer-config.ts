@@ -3,7 +3,6 @@ export const FOOTER = {
   blurb:
     "We are the World's best and cheapest wholesale SMM Panel services provider. All of our panels are cost-effective and genuine, with no bots or fake content.",
   followLabel: "Follow Us On Social Media",
-  bgSrc: "/figma/footer-bg.png",
   socials: [
     { label: "Facebook", href: "#home", src: "/figma/social-facebook.png" },
     { label: "Instagram", href: "#home", src: "/figma/social-instagram.png" },

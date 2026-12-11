@@ -22,7 +22,7 @@ export function ServicesTabs() {
         className="object-cover light:opacity-15"
       />
 
-      <div className="container-x relative py-24">
+      <div className="container-x relative py-24 lg:pt-[87px] lg:pb-[81px]">
         <SectionHeading
           eyebrow={SERVICES_SECTION.eyebrow}
           title={
