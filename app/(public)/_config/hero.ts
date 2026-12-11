@@ -1,8 +1,8 @@
 export const HERO = {
   badge: "World's #1 SMM PANEL",
   titleBefore: "World's Best and",
-  titleAccent: "Cheapest",
-  titleAfter: "SMM Panel Services Provider",
+  titleAccent: "Cheapest SMM Panel",
+  titleAfter: "Services Provider",
   support:
     "4,562+ services across 12 platforms. 2.4M+ orders delivered. Starting at $0.01/1K. Orders begin in 1 minute.",
   offer: "Special Offer: Deposit $100 and get a 5% Bonus instantly.",
@@ -24,16 +24,28 @@ export const INTRO = {
 export type Stat = {
   label: string;
   target: number;
-  icon: "users" | "gear" | "user-check" | "clipboard" | "package" | "ticket";
+  iconSrc: string;
 };
 
 export const STATS: Stat[] = [
-  { label: "Total active users", target: 13485, icon: "users" },
-  { label: "Total Services", target: 4298, icon: "gear" },
-  { label: "Total Users", target: 13590, icon: "user-check" },
-  { label: "Total Orders", target: 1390199, icon: "clipboard" },
-  { label: "Total completed orders", target: 1109869, icon: "package" },
-  { label: "Total Ticket", target: 10561, icon: "ticket" },
+  {
+    label: "Total Active Users",
+    target: 13485,
+    iconSrc: "/figma/stat-users.svg",
+  },
+  {
+    label: "Total Services",
+    target: 4298,
+    iconSrc: "/figma/stat-services.svg",
+  },
+  { label: "Total Users", target: 13590, iconSrc: "/figma/stat-user.svg" },
+  { label: "Total Orders", target: 1390199, iconSrc: "/figma/stat-orders.svg" },
+  {
+    label: "Total Completed Orders",
+    target: 1109869,
+    iconSrc: "/figma/stat-completed.svg",
+  },
+  { label: "Total Ticket", target: 10561, iconSrc: "/figma/stat-ticket.svg" },
 ];
 
 export const STATS_CTA = { label: "Starting Prices", href: "#services" };

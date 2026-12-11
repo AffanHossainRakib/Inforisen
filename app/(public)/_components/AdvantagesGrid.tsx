@@ -25,9 +25,12 @@ export function AdvantagesGrid() {
         />
         <Reveal delayMs={100}>
           <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {ADVANTAGES.map((feature) => (
+            {ADVANTAGES.map((feature, index) => (
               <li key={feature.title}>
-                <FeatureCard feature={feature} variant="gradient" />
+                <FeatureCard
+                  feature={feature}
+                  variant={index % 3 === 1 ? "gradient-up" : "gradient"}
+                />
               </li>
             ))}
           </ul>

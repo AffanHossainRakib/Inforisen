@@ -9,7 +9,7 @@ export const TESTIMONIALS_SECTION = {
 const QUOTE =
   "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!";
 
-/** Figma Client Feedback 1:11445 — quote/author pairs repeat (Emily, Zin Min Khant ×2) as carousel content. */
+/** Figma Client Feedback 1:11445 — quote/author pairs repeat (Emily, Zin Min Khant ×2); cards 3–4 use different photos. */
 export const TESTIMONIALS = [
   {
     id: "emily-1",
@@ -30,14 +30,14 @@ export const TESTIMONIALS = [
     quote: QUOTE,
     name: "Emily",
     role: "Social Media Influencer",
-    avatarSrc: "/figma/avatar-emily.png",
+    avatarSrc: "/figma/avatar-3.png",
   },
   {
     id: "zin-2",
     quote: QUOTE,
     name: "Zin Min Khant",
     role: "Business Owner",
-    avatarSrc: "/figma/avatar-zin.png",
+    avatarSrc: "/figma/avatar-4.png",
   },
 ];
 
@@ -48,9 +48,8 @@ export const COUNTRIES_SECTION = {
   description:
     "The best SMM panel provider by country varies based on specific needs and preferences, but several stand out in key regions",
   summary:
-    "These providers excel in their respective countries by offering tailored solutions, understanding local dynamics, and delivering results that meet the unique needs of businesses and individuals in the UK, USA, India, and Bangladesh.",
-  bgSrc: "/figma/countries-bg.png",
-  // CSS-flag fallbacks until Figma flag exports land (429); slugs key the styles.
+    "These providers excel in their respective countries by offering tailored solutions, understanding local dynamics, and delivering results that meet the unique needs of businesses and individuals in the",
+  summaryAccent: "UK, USA, India, and Bangladesh.",
   flags: [
     { slug: "usa", src: "/figma/flag-usa.png", alt: "USA flag" },
     { slug: "india", src: "/figma/flag-india.png", alt: "India flag" },
@@ -92,11 +91,11 @@ export const COUNTRIES: Country[] = [
 
 export const FAQ_SECTION = {
   eyebrow: "Frequently Asked Question",
-  titleLine1: "Most asked questions",
-  titleLine2: "on our SMM Panel",
+  titleLine1: "Most Asked Questions",
+  titleLine2: "On Our SMM Panel",
   body: "See our replies to some of the most asked questions about SMM panels.",
   cta: { label: "Contact Us", href: "#home" },
-  bgSrc: "/figma/faq-bg.png",
+  bgSrc: "/figma/faq-bg.jpg",
 };
 
 /** Q1 answer verbatim from Figma (1:11671). Q2–Q7 titles are Figma's; answers

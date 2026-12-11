@@ -13,9 +13,8 @@ export function ServicesTabs() {
   const active = PLATFORMS[activeIndex] ?? PLATFORMS[0];
 
   return (
-    <section id="services" className="relative overflow-hidden">
+    <section id="services" data-on-dark className="relative overflow-hidden bg-background">
       <Image src={SERVICES_SECTION.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-purple-950/40" />
 
       <div className="container-x relative py-24">
         <SectionHeading
@@ -31,39 +30,48 @@ export function ServicesTabs() {
         />
 
         <Reveal delayMs={100}>
+          {/* Figma Tab 1:9722: two justified rows, 6 × 220px then 7 × 186px, 16px gaps. */}
           <div
             role="tablist"
             aria-label="SMM platforms"
-            className="mt-12 flex flex-wrap justify-center gap-3"
+            className="-mx-6 mt-12 flex gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:block sm:space-y-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
           >
-            {PLATFORMS.map((platform, index) => {
-              const selected = index === activeIndex;
-              return (
-                <button
-                  key={platform.slug}
-                  type="button"
-                  role="tab"
-                  id={`platform-tab-${platform.slug}`}
-                  aria-selected={selected}
-                  aria-controls="platform-panel"
-                  onClick={() => setActiveIndex(index)}
-                  className={`inline-flex h-14 items-center gap-2.5 rounded-xl border px-6 text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
-                    selected
-                      ? "btn-linear-gradient border-transparent text-white"
-                      : "border-primary/40 bg-black/30 text-white backdrop-blur hover:border-primary hover:bg-primary/10"
-                  }`}
-                >
-                  <Image
-                    src={platform.iconSrc}
-                    alt=""
-                    width={48}
-                    height={48}
-                    className="h-6 w-6 object-contain"
-                  />
-                  {platform.label}
-                </button>
-              );
-            })}
+            {[PLATFORMS.slice(0, 6), PLATFORMS.slice(6)].map((row, rowIndex) => (
+              <div
+                key={row[0]?.slug}
+                className={`contents sm:grid sm:grid-cols-3 sm:gap-4 ${rowIndex === 0 ? "lg:grid-cols-6" : "lg:grid-cols-7"}`}
+              >
+                {row.map((platform) => {
+                  const index = PLATFORMS.indexOf(platform);
+                  const selected = index === activeIndex;
+                  return (
+                    <button
+                      key={platform.slug}
+                      type="button"
+                      role="tab"
+                      id={`platform-tab-${platform.slug}`}
+                      aria-selected={selected}
+                      aria-controls="platform-panel"
+                      onClick={() => setActiveIndex(index)}
+                      className={`inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-xl border px-4 text-base whitespace-nowrap font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
+                        selected
+                          ? "btn-linear-gradient border-transparent text-white"
+                          : "border-primary/40 bg-black/30 text-white backdrop-blur hover:border-primary hover:bg-primary/10"
+                      }`}
+                    >
+                      <Image
+                        src={platform.iconSrc}
+                        alt=""
+                        width={48}
+                        height={48}
+                        className="h-6 w-6 object-contain"
+                      />
+                      {platform.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
 
           <div

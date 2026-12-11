@@ -31,7 +31,10 @@ export function Accordion({
         const buttonId = `${baseId}-${idPrefix}-button-${index}`;
         const panelId = `${baseId}-${idPrefix}-panel-${index}`;
         return (
-          <div key={item.title} className={open ? "mt-3 first:mt-0" : "border-b border-white/12"}>
+          <div
+            key={item.title}
+            className={open ? "mt-3 first:mt-0" : "border-b border-foreground/12"}
+          >
             <h3>
               <button
                 type="button"
@@ -41,8 +44,8 @@ export function Accordion({
                 onClick={() => setOpenIndex((current) => toggleSingleOpen(current, index))}
                 className={`flex w-full items-center justify-between gap-4 text-left transition focus-visible:outline-2 focus-visible:outline-primary ${
                   open
-                    ? "rounded-t-2xl bg-linear-to-r from-primary-light to-primary-deep px-6 pt-5 pb-3 text-base font-semibold text-white"
-                    : "px-2 py-5 text-base font-semibold text-white hover:text-primary-light"
+                    ? "rounded-t-2xl bg-linear-to-r from-primary-light to-primary-deep px-6 pt-5 pb-3 text-xl font-semibold text-white"
+                    : "px-6 py-5 text-xl font-semibold text-foreground hover:text-primary-light"
                 }`}
               >
                 {item.title}

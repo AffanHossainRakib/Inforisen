@@ -1,14 +1,26 @@
 @import "tailwindcss";
 
 /* Design tokens sampled from Figma Home (see ..docs plan): black page, #231F20 panels,
-   primary orange #FF7700, light orange #FF8A3D, button gradient to #FE6511. */
+   primary orange #FF7700, light orange #FF8A3D, button gradient to #FE6511.
+   Theme colours are var-backed (below) so [data-theme="light"] can swap them and
+   [data-on-dark] bands can pin them back to dark; dark values are today's exact hexes. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-rose: var(--brand-rose);
+  --color-card-from: var(--card-from);
+  --color-card-via: var(--card-via);
+}
+
 @theme {
-  --color-primary: #ff7700;
-  --color-primary-light: #ff8a3d;
   --color-primary-deep: #fe6511;
-  --color-panel: #231f20;
   --color-panel-light: #f7f2f2;
-  --color-muted: #d2d2d2;
   --color-border: #ff770059;
   /* Numeric font sizes (Figma px / 4): text-3=12px, text-4=16px, text-7=28px, text-12=48px.
      Tailwind v4 has no numeric text-* utilities by default, so define them as tokens. */
@@ -20,7 +32,6 @@
   --text-8: 2rem;
   --text-9: 2.25rem;
   --text-12: 3rem;
-  --text-44: 11rem;
 }
 
 @theme inline {
@@ -30,13 +41,62 @@
   --font-brand: var(--font-inter);
 }
 
+/* Dark (default) theme values — identical to the original hard-coded design. */
+:root {
+  color-scheme: dark;
+  --background: #000;
+  --foreground: #fff;
+  --panel: #231f20;
+  --muted: #d2d2d2;
+  --primary: #ff7700;
+  --primary-light: #ff8a3d;
+  --brand-purple: #c084fc;
+  --brand-emerald: #34d399;
+  --brand-rose: #f43f5e;
+  --card-from: #171212;
+  --card-via: #2b1a10;
+}
+
+/* Light theme: page = existing panel-light token, panel becomes foreground ink,
+   orange text darkens to AA-safe stops (see ..docs theme-switcher plan palette). */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7f2f2;
+  --foreground: #231f20;
+  --panel: #fff;
+  --muted: #6b6263;
+  --primary: #ea580c;
+  --primary-light: #c2410c;
+  --brand-purple: #7e22ce;
+  --brand-emerald: #047857;
+  --brand-rose: #be123c;
+  --card-from: #fff;
+  --card-via: #ffedd5;
+}
+
+/* Intentional dark bands (image sections + transparent header over the hero):
+   pin the variables back to dark for the subtree in both themes. */
+[data-on-dark] {
+  --background: #000;
+  --foreground: #fff;
+  --panel: #231f20;
+  --muted: #d2d2d2;
+  --primary: #ff7700;
+  --primary-light: #ff8a3d;
+  --brand-purple: #c084fc;
+  --brand-emerald: #34d399;
+  --brand-rose: #f43f5e;
+  --card-from: #171212;
+  --card-via: #2b1a10;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background: #000;
-  color: #fff;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }

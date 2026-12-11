@@ -1,29 +1,15 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { LockIcon } from "@/components/ui/LockIcon";
 import { HERO } from "../_config/hero";
+import { Eyebrow } from "./Eyebrow";
 import { Reveal } from "./Reveal";
-
-function LockIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <rect x="4" y="10" width="16" height="11" rx="2" />
-      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-    </svg>
-  );
-}
 
 /** Figma Hero Section 1:9524. The sign-in form nodes in the file are clipped in the
  *  rendered frame (tab state), so the visible CTA-button pair is reproduced. */
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden">
+    <section id="home" data-on-dark className="relative overflow-hidden bg-background">
       <Image
         src={HERO.bgSrc}
         alt=""
@@ -43,17 +29,16 @@ export function Hero() {
 
       <div className="container-x relative grid items-center gap-10 pt-36 pb-20 lg:grid-cols-2 lg:pt-44">
         <Reveal>
-          <span className="inline-flex rounded-md border border-primary/50 bg-black/60 px-3 py-1 text-3 font-semibold tracking-[1.8px] text-primary-light uppercase">
-            {HERO.badge}
-          </span>
-          <h1 className="mt-6 font-display text-12 leading-[1.2] font-normal text-white">
-            {HERO.titleBefore} <span className="text-primary-light">{HERO.titleAccent}</span>{" "}
-            {HERO.titleAfter}
+          <Eyebrow sparkle={false}>{HERO.badge}</Eyebrow>
+          <h1 className="mt-6 max-w-163.5 font-display text-12 leading-[1.2] font-normal text-white">
+            {HERO.titleBefore}
+            <br />
+            <span className="text-primary-light">{HERO.titleAccent}</span> {HERO.titleAfter}
           </h1>
-          <p className="mt-6 max-w-144 text-4 leading-[1.6] font-medium text-white/90">
+          <p className="mt-6 max-w-xl text-4 leading-[1.6] font-medium text-white/90">
             {HERO.support}
           </p>
-          <p className="mt-3 max-w-144 text-4 leading-[1.6] font-medium text-primary-light">
+          <p className="mt-3 max-w-xl text-4 leading-[1.6] font-medium text-[#d2d2d2]">
             {HERO.offer}
           </p>
           <div className="mt-9 flex flex-wrap gap-4">

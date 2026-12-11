@@ -1,6 +1,7 @@
 export const BLOGS_SECTION = {
   eyebrow: "Our Blogs",
-  title: "Recently Posted Blog",
+  titleBefore: "Recently Posted",
+  titleAccent: "Blog",
   // Verbatim Figma copy (it is FAQ text in the file) — flagged for user review.
   description:
     "This section addresses frequently asked questions to help you better understand our services, timelines, and how we deliver consistent, high-quality results.",

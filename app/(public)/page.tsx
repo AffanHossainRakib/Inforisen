@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { AdvantagesGrid } from "./_components/AdvantagesGrid";
 import { AffiliatePanel } from "./_components/AffiliatePanel";
 import { BlogCards } from "./_components/BlogCards";
@@ -17,16 +16,11 @@ import { Testimonials } from "./_components/Testimonials";
 import { WhoCanBenefit } from "./_components/WhoCanBenefit";
 import { WhyChooseUs } from "./_components/WhyChooseUs";
 
-export const metadata: Metadata = {
-  title: "Inforisen — World's Best and Cheapest SMM Panel Services Provider",
-};
-
 /**
  * Landing page assembly (pages only assemble, per /next-structure), in Figma
  * Home order: Hero · Intro · Stats · Services · How It Works · Payment Methods ·
  * Key Features · Story · Advantages · Who Can Benefit · Affiliate · Why Choose Us ·
- * Testimonials · Countries · FAQ · Blogs · Payment Logos.
- * (Figma's duplicate Key Features block is built once — D1.)
+ * Key Features (again, as in Figma) · Testimonials · Countries · FAQ · Blogs · Payment Logos.
  */
 export default function HomePage() {
   return (
@@ -43,6 +37,7 @@ export default function HomePage() {
       <WhoCanBenefit />
       <AffiliatePanel />
       <WhyChooseUs />
+      <KeyFeatures id="features-more" />
       <Testimonials />
       <CountriesTimeline />
       <Faq />

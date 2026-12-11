@@ -3,21 +3,15 @@ import { COUNTRIES, COUNTRIES_SECTION } from "../_config/feedback";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** CSS flag fallbacks until Figma flag exports land (Images API 429). */
-const FLAG_STYLES: Record<string, string> = {
-  usa: "linear-gradient(#3c3b6e, #3c3b6e) left top / 42% 54% no-repeat, repeating-linear-gradient(to bottom, #b22234 0 4px, #fff 4px 8px)",
-  india:
-    "radial-gradient(circle at 50% 50%, #000080 0 3px, transparent 4px), linear-gradient(to bottom, #f4900c 0 33%, #fff 33% 66%, #138808 66%)",
-  bd: "radial-gradient(circle at 45% 50%, #f42a41 0 11px, transparent 12px), linear-gradient(#006a4e, #006a4e)",
-  uk: "linear-gradient(to right, transparent 42%, #ce1124 42% 58%, transparent 58%), linear-gradient(to bottom, transparent 42%, #ce1124 42% 58%, transparent 58%), linear-gradient(#fff, #fff)",
-};
-
 /** Figma Best SMM Panel Provider By Countries 1:11584 — alternating timeline cards. */
 export function CountriesTimeline() {
   return (
-    <section id="countries" className="relative overflow-hidden">
-      <Image src={COUNTRIES_SECTION.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+    <section id="countries" data-on-dark className="relative overflow-hidden bg-background">
+      {/* Figma bg 1:11585 is a radial gradient (orange 30% → clear → orange 30%), not an image. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(farthest-corner_at_100%_99%,rgb(255_138_61/0.3),transparent_50%,rgb(255_138_61/0.3))]"
+      />
       <div className="container-x relative py-24">
         <SectionHeading
           eyebrow={COUNTRIES_SECTION.eyebrow}
@@ -47,13 +41,28 @@ export function CountriesTimeline() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-8 left-4 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-black bg-primary shadow-sm ${
+                    className={`absolute top-8 left-4 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-background bg-primary shadow-sm md:top-1/2 md:-translate-y-1/2 ${
                       country.side === "left"
                         ? "md:left-auto md:-right-2 md:translate-x-0"
                         : "md:-left-2 md:translate-x-0"
                     }`}
                   />
-                  <article className="rounded-2xl border border-white/20 bg-white/10 p-7 backdrop-blur-md transition hover:border-primary/60">
+                  {/* Figma: dotted connector from card to dot + orange bracket behind the card. */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-1/2 hidden w-16 border-t-2 border-dotted border-primary-light/80 md:block ${
+                      country.side === "left" ? "right-0" : "left-0"
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -inset-y-3 hidden w-1/3 border-y-2 border-primary-light md:block ${
+                      country.side === "left"
+                        ? "right-12 rounded-r-3xl border-r-2"
+                        : "left-12 rounded-l-3xl border-l-2"
+                    }`}
+                  />
+                  <article className="relative rounded-2xl border border-primary-light/60 bg-[#3a2a22]/80 p-7 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
                     <h3 className="text-xl font-semibold text-primary-light">{country.title}</h3>
                     <p className="mt-3 text-sm leading-5.25 font-medium text-white/90">
                       {country.body}
@@ -68,17 +77,21 @@ export function CountriesTimeline() {
         <Reveal delayMs={120} className="mx-auto mt-16 max-w-300">
           <div className="rounded-2xl border border-white/20 bg-white/10 px-8 py-7 text-center backdrop-blur-md">
             <p className="mx-auto max-w-200 text-sm leading-5.25 font-medium text-white/90">
-              {COUNTRIES_SECTION.summary}
+              {COUNTRIES_SECTION.summary}{" "}
+              <span className="font-semibold text-primary-light">
+                {COUNTRIES_SECTION.summaryAccent}
+              </span>
             </p>
             <ul className="mt-6 flex flex-wrap items-center justify-center gap-3">
               {COUNTRIES_SECTION.flags.map((flag) => (
                 <li key={flag.slug}>
-                  <span
-                    role="img"
-                    aria-label={flag.alt}
+                  <Image
+                    src={flag.src}
+                    alt={flag.alt}
                     title={flag.alt}
-                    className="block h-10 w-18 rounded-xs shadow-sm"
-                    style={{ background: FLAG_STYLES[flag.slug] }}
+                    width={100}
+                    height={58}
+                    className="h-14.5 w-25 rounded-sm object-cover shadow-sm transition duration-300 hover:-translate-y-1"
                   />
                 </li>
               ))}

@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 /** Public-audience chrome (per /next-structure route groups). */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       {children}
       <SiteFooter />

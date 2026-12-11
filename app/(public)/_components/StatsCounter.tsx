@@ -1,25 +1,38 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { countUpValue, formatIndianGrouping } from "@/lib/format";
 import { STATS, STATS_CTA, type Stat } from "../_config/hero";
 import { Reveal } from "./Reveal";
-import { StatIcon } from "./StatIcon";
 
 const DURATION_MS = 1800;
 
-function StatCard({ stat, progress }: { stat: Stat; progress: number }) {
+/** Figma card 1:9618: 327×186, 12px radius, diagonal panel→orange gradient; every second
+ *  card is mirrored (orange corner bottom-left instead of bottom-right). */
+function StatCard({
+  stat,
+  progress,
+  mirrored,
+}: {
+  stat: Stat;
+  progress: number;
+  mirrored: boolean;
+}) {
   return (
-    <li className="rounded-2xl border border-primary/35 bg-panel/85 px-4 py-8 text-center backdrop-blur">
-      <span className="inline-flex text-primary-light">
-        <StatIcon icon={stat.icon} />
-      </span>
-      <p className="mt-4 text-sm font-medium text-muted">{stat.label}</p>
+    <div
+      className="h-full rounded-xl border border-primary/20 px-4 py-7 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:border-primary/50"
+      style={{
+        background: `linear-gradient(${mirrored ? 217 : 143}deg, var(--panel) 15%, var(--card-from) 77%, var(--primary) 135%)`,
+      }}
+    >
+      <Image src={stat.iconSrc} alt="" width={50} height={50} className="mx-auto h-12.5 w-auto" />
+      <p className="mt-5 text-sm font-medium text-muted">{stat.label}</p>
       <p className="mt-1 text-7 font-semibold text-primary-light tabular-nums">
         {formatIndianGrouping(countUpValue(stat.target, progress))}
       </p>
-    </li>
+    </div>
   );
 }
 
@@ -71,15 +84,17 @@ export function StatsCounter() {
       <div ref={ref} className="container-x relative py-16">
         <Reveal>
           <ul className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {STATS.slice(0, 4).map((stat) => (
-              <StatCard key={stat.label} stat={stat} progress={progress} />
+            {STATS.slice(0, 4).map((stat, index) => (
+              <li key={stat.label}>
+                <StatCard stat={stat} progress={progress} mirrored={index % 2 === 1} />
+              </li>
             ))}
           </ul>
           <ul className="mt-5 flex flex-wrap justify-center gap-5">
-            {STATS.slice(4).map((stat) => (
-              <div key={stat.label} className="w-[calc(50%-0.625rem)] max-w-90 lg:w-90">
-                <StatCard stat={stat} progress={progress} />
-              </div>
+            {STATS.slice(4).map((stat, index) => (
+              <li key={stat.label} className="w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]">
+                <StatCard stat={stat} progress={progress} mirrored={index % 2 === 1} />
+              </li>
             ))}
           </ul>
           <div className="mt-10 text-center">

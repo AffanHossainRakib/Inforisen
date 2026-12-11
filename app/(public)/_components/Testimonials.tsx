@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
 import { TESTIMONIALS, TESTIMONIALS_SECTION } from "../_config/feedback";
 import { Reveal } from "./Reveal";
@@ -7,7 +8,11 @@ import { SectionHeading } from "./SectionHeading";
 
 function Stars() {
   return (
-    <span role="img" className="flex gap-1 text-primary-light" aria-label="Rated 5 out of 5 stars">
+    <span
+      role="img"
+      className="inline-flex gap-1 rounded-md bg-[#1a1a1a] px-2.5 py-2 text-white"
+      aria-label="Rated 5 out of 5 stars"
+    >
       {["1", "2", "3", "4", "5"].map((key) => (
         <svg
           key={key}
@@ -49,7 +54,8 @@ export function Testimonials() {
             eyebrow={TESTIMONIALS_SECTION.eyebrow}
             title={
               <>
-                {TESTIMONIALS_SECTION.titleLine1}{" "}
+                {TESTIMONIALS_SECTION.titleLine1}
+                <br />
                 <span className="text-primary-light">{TESTIMONIALS_SECTION.titleLine2}</span>
               </>
             }
@@ -64,31 +70,29 @@ export function Testimonials() {
           ref={trackRef}
           onScroll={onScroll}
           aria-label="Client testimonials carousel"
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] scrollbar-width:none [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
         >
           {TESTIMONIALS.map((item) => (
             <figure key={item.id} className="w-[85vw] max-w-127.5 shrink-0 snap-center">
-              <blockquote className="relative rounded-2xl border border-white/15 bg-panel/90 p-7 after:absolute after:-bottom-2.5 after:left-1/2 after:h-5 after:w-5 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-white/15 after:bg-panel">
+              <blockquote className="relative rounded-2xl border border-foreground/15 bg-panel/90 p-7 after:absolute after:-bottom-2.5 after:left-7 after:h-5 after:w-5 after:rotate-45 after:border-r after:border-b after:border-foreground/15 after:bg-panel">
                 <Stars />
-                <p className="mt-5 min-h-30 text-sm leading-5.25 text-white/85">{item.quote}</p>
+                <p className="mt-5 min-h-30 text-sm leading-5.25 text-foreground/85">
+                  {item.quote}
+                </p>
               </blockquote>
-              <figcaption className="mt-7 flex items-center justify-center gap-3">
-                {/* Initials avatar fallback until Figma avatar exports land (429) */}
-                <span
-                  aria-hidden="true"
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-primary/50 bg-linear-to-b from-primary-light to-primary-deep text-base font-bold text-white"
-                >
-                  {item.name
-                    .split(" ")
-                    .map((part) => part[0])
-                    .slice(0, 2)
-                    .join("")}
-                </span>
+              <figcaption className="mt-5 flex items-center gap-3.5 pl-2">
+                <Image
+                  src={item.avatarSrc}
+                  alt=""
+                  width={70}
+                  height={70}
+                  className="h-17.5 w-17.5 shrink-0 rounded-full border-2 border-primary-light object-cover"
+                />
                 <span className="text-left">
                   <span className="block text-base font-semibold text-primary-light">
                     {item.name}
                   </span>
-                  <span className="block text-sm text-white/70">{item.role}</span>
+                  <span className="block text-sm text-foreground/70">{item.role}</span>
                 </span>
               </figcaption>
             </figure>
@@ -100,21 +104,26 @@ export function Testimonials() {
             type="button"
             aria-label="Previous testimonials"
             onClick={() => scrollByCard(-1)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/15 text-foreground transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
           >
             ‹
           </button>
-          <div aria-hidden="true" className="relative h-1.5 flex-1 rounded-full bg-white/15">
+          {/* Figma progress bar 1:11573: grey track, green→orange→cream fill up to a black knob. */}
+          <div aria-hidden="true" className="relative h-2.5 flex-1 rounded-full bg-[#8c8c8c]/40">
             <div
-              className="absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full border-2 border-black bg-linear-to-b from-primary-light to-primary-deep shadow-sm"
-              style={{ left: `calc(${Math.round(progress * 100)}% - 8px)` }}
+              className="absolute inset-y-px left-0 rounded-full bg-linear-to-r from-[#4bf2b7] via-primary-light to-[#fdf5a6] transition-[width] duration-150"
+              style={{ width: `max(12px, ${Math.round(progress * 100)}%)` }}
+            />
+            <div
+              className="absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-2 border-primary-light bg-black shadow-sm transition-[left] duration-150"
+              style={{ left: `calc(${Math.round(progress * 100)}% - 10px)` }}
             />
           </div>
           <button
             type="button"
             aria-label="Next testimonials"
             onClick={() => scrollByCard(1)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-foreground/15 text-foreground transition hover:border-primary hover:text-primary-light focus-visible:outline-2 focus-visible:outline-primary"
           >
             ›
           </button>

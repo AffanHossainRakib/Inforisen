@@ -1,7 +1,7 @@
 export const HOW_IT_WORKS = {
   eyebrow: "How does SMM Panel Work?",
-  titleLine1: "Want to start placing orders on our panel?",
-  titleLine2: "Follow these easy steps.",
+  titleLine1: "Want To Start Placing Orders On Our Panel?",
+  titleLine2: "Follow These Easy Steps.",
   mapSrc: "/figma/how-world-map.svg",
   cta: { label: "Get Started", href: "#home" },
 };
@@ -48,7 +48,7 @@ export const STEPS: Step[] = [
     body: "Pick your platform, paste your link, and set your quantity. Done in under 60 seconds.",
     ctaLabel: "Sign Up Now",
     ctaHref: "#home",
-    primary: true,
+    primary: false,
   },
   {
     numeral: "V",
@@ -56,7 +56,7 @@ export const STEPS: Step[] = [
     body: "Small orders start within 1 minute. Track live delivery status directly from your dashboard.",
     ctaLabel: "Sign Up Now",
     ctaHref: "#home",
-    primary: true,
+    primary: false,
   },
 ];
 
@@ -73,20 +73,6 @@ export const PAYMENT_METHODS = {
 
 export type Feature = {
   iconSrc: string;
-  iconKind:
-    | "img"
-    | "star"
-    | "chart"
-    | "rocket"
-    | "code"
-    | "layers"
-    | "drip"
-    | "dollar"
-    | "wallet"
-    | "bolt"
-    | "support"
-    | "refund"
-    | "globe";
   title: string;
   body: string;
   linkHref: string;
@@ -103,21 +89,18 @@ export const KEY_FEATURES_INTRO = {
 export const KEY_FEATURES: Feature[] = [
   {
     iconSrc: "/figma/feature-api.png",
-    iconKind: "code",
     title: "API Integration",
     body: "Our SMM panel API runs on REST with JSON response, free for all accounts, no separate signup needed. Resellers and developers can place orders, check live order status, pull the full service list, manage refills, cancel orders, and check account balance, all programmatically. Connect once and automate everything from a single integration.",
     linkHref: "#features",
   },
   {
     iconSrc: "/figma/feature-mass-order.png",
-    iconKind: "layers",
     title: "Mass Order",
     body: "Stop placing orders one by one. With mass ordering, you submit everything in a single go, multiple links, multiple platforms, and no volume limit. Every mass order runs at wholesale pricing, so the bigger your campaign. The more you order, the more you save.",
     linkHref: "#features",
   },
   {
     iconSrc: "/figma/feature-drip-feed.png",
-    iconKind: "drip",
     title: "Drip Feed System",
     body: "Our panel automatically detects order size and delivers gradually, with no manual setup needed. Larger orders trigger drip feed by default, spreading delivery over time so growth looks natural and avoids sudden spikes that could flag your account. Available across most services on the panel.",
     linkHref: "#features",
@@ -134,7 +117,7 @@ export const STORY = {
     "We exist because resellers, creators, and businesses deserve a panel they can actually trust.",
   ],
   cta: { label: "Sign Up for Free", href: "#home" },
-  artSrc: "/figma/story-art.png",
+  artSrc: "/figma/story-art.svg",
   artAlt: "Inforisen story illustration",
 };
 
@@ -149,64 +132,55 @@ export const ADVANTAGES_INTRO = {
 
 export const ADVANTAGES: Feature[] = [
   {
-    iconSrc: "",
-    iconKind: "star",
+    iconSrc: "/figma/adv-star.svg",
     title: "High-Quality Engagements",
     body: "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
     linkHref: "#services",
   },
   {
-    iconSrc: "",
-    iconKind: "chart",
+    iconSrc: "/figma/adv-chart.svg",
     title: "Wide Range of Services",
     body: "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
     linkHref: "#services",
   },
   {
-    iconSrc: "",
-    iconKind: "rocket",
+    iconSrc: "/figma/adv-rocket.svg",
     title: "User-Friendly Dashboard",
     body: "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no switching between pages. First-time users find their way around without any guidance",
     linkHref: "#services",
   },
   {
     iconSrc: "/figma/adv-cost.png",
-    iconKind: "dollar",
     title: "Cost-Effective SMM Services  (From $0.01)",
     body: "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
     linkHref: "#services",
   },
   {
     iconSrc: "/figma/adv-payment.png",
-    iconKind: "wallet",
     title: "10+ methods Payment Systems",
     body: "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
     linkHref: "#payments",
   },
   {
     iconSrc: "/figma/adv-orders.png",
-    iconKind: "bolt",
     title: "Orders start in 1 minute",
     body: "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
     linkHref: "#services",
   },
   {
     iconSrc: "/figma/adv-support.png",
-    iconKind: "support",
     title: "Avg response under 5 minutes (24/7 Support)",
     body: "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
     linkHref: "#faq",
   },
   {
     iconSrc: "/figma/adv-refund.png",
-    iconKind: "refund",
     title: "Refund Opportunity",
     body: "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
     linkHref: "#faq",
   },
   {
     iconSrc: "/figma/adv-country.png",
-    iconKind: "globe",
     title: "Country-Specific Services",
     body: "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
     linkHref: "#countries",

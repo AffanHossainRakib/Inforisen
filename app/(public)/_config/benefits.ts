@@ -1,10 +1,11 @@
 export const BENEFITS = {
   eyebrow: "Who can benefit",
-  titleLine1: "Who Can Benefit from",
+  titleAccent: "Who Can Benefit",
+  titleRest: "from",
   titleLine2: "Our SMM Services?",
   body: "From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social media growth at a price that makes sense for their budget.",
   cta: { label: "Don’t Wait", href: "#services" },
-  bgSrc: "/figma/benefit-bg.png",
+  bgSrc: "/figma/benefit-bg.svg",
 };
 
 /** Item 1 body is verbatim from Figma. Items 2–6 titles are Figma's;
@@ -38,8 +39,9 @@ export const BENEFIT_ITEMS = [
 
 export const AFFILIATE = {
   eyebrow: "Affiliate & Child Panel",
-  titleLine1: "Want to Earn Money with Affiliate",
-  titleLine2: "& Child Panel in Bangladesh?",
+  titleLine1: "Want To Earn Money With",
+  titleAccent: "Affiliate",
+  titleLine2: "& Child Panel In Bangladesh?",
   body: "If you're interested in partnering with us and starting to earn through our Affiliate or Child Panel program, this is the perfect opportunity for you. We provide high profit margins, a private child panel setup, and a super easy earning system — even if you have no technical skills.",
   subline: "Contact Us Now & Start Earning Instantly (Limited Offer).",
   cta: { label: "Sign Up for Free", href: "#faq" },

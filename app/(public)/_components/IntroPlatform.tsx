@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { INTRO } from "../_config/hero";
+import { Eyebrow } from "./Eyebrow";
 import { Reveal } from "./Reveal";
 
 /** Figma "#1 Global Growth Platform" frame 1:9580. */
@@ -12,18 +13,18 @@ export function IntroPlatform() {
       />
       <div className="container-x relative grid items-center gap-10 py-20 lg:grid-cols-2">
         <Reveal>
-          <span className="inline-flex rounded-md border border-primary/50 bg-black/60 px-3 py-1 text-3 font-semibold tracking-[1.8px] text-primary-light uppercase">
-            {INTRO.eyebrow}
-          </span>
+          <Eyebrow sparkle={false}>{INTRO.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-brand text-9 leading-[1.33] font-medium text-primary-light">
             {INTRO.headingAccent}
           </h2>
-          <p className="mt-2 font-brand text-8 leading-[1.4] font-medium text-white">
+          <p className="mt-2 font-brand text-8 leading-[1.4] font-medium text-foreground">
             {INTRO.heading}
           </p>
         </Reveal>
         <Reveal delayMs={120}>
-          <p className="max-w-150 text-4 leading-[1.6] font-medium text-white/85">{INTRO.body}</p>
+          <p className="max-w-150 text-4 leading-[1.6] font-medium text-foreground/85">
+            {INTRO.body}
+          </p>
           <Button href={INTRO.cta.href} className="mt-8">
             {INTRO.cta.label}
             <span aria-hidden="true">↗</span>

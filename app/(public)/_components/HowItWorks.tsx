@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { LockIcon } from "@/components/ui/LockIcon";
 import { HOW_IT_WORKS, STEPS } from "../_config/sections";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -7,15 +9,13 @@ import { SectionHeading } from "./SectionHeading";
 export function HowItWorks() {
   return (
     <section id="how" className="relative overflow-hidden">
-      {/* Dotted-map CSS fallback until how-world-map.svg export lands (Figma 429);
-          swap for <Image src={HOW_IT_WORKS.mapSrc}> once downloaded. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,black,transparent_75%)]"
-        style={{
-          backgroundImage: "radial-gradient(rgb(255 119 0 / 0.55) 1.6px, transparent 1.7px)",
-          backgroundSize: "22px 22px",
-        }}
+      {/* Figma World Map 1:9801: 1400×1232, 212px below the section top, 10% opacity. */}
+      <Image
+        src={HOW_IT_WORKS.mapSrc}
+        alt=""
+        width={1400}
+        height={1232}
+        className="pointer-events-none absolute top-53 left-1/2 w-350 max-w-none -translate-x-1/2 opacity-10"
       />
       <div className="container-x relative py-24">
         <SectionHeading
@@ -31,20 +31,16 @@ export function HowItWorks() {
 
         <ol className="relative mt-14 grid gap-6 lg:grid-cols-2">
           {STEPS.map((step, index) => (
-            <Reveal
-              key={step.title}
-              delayMs={index * 80}
-              className={index % 2 === 1 ? "lg:mt-10" : ""}
-            >
-              <li className="relative rounded-2xl border border-white/10 bg-panel/90 p-7 backdrop-blur">
+            <Reveal key={step.title} delayMs={index * 80}>
+              <li className="relative rounded-2xl border border-foreground/10 bg-panel/90 p-7 backdrop-blur">
                 <span
                   aria-hidden="true"
                   className="absolute top-7 -left-3 flex h-7 w-9 items-center justify-center rounded-md bg-linear-to-b from-primary-light to-primary-deep text-xs font-bold text-white shadow-sm"
                 >
                   {step.numeral}
                 </span>
-                <h3 className="pl-4 text-2xl font-semibold text-white">{step.title}</h3>
-                <p className="mt-3 pl-4 text-sm leading-5.25 font-medium text-white/75">
+                <h3 className="pl-4 text-2xl font-semibold text-foreground">{step.title}</h3>
+                <p className="mt-3 pl-4 text-sm leading-5.25 font-medium text-foreground/75">
                   {step.body}
                 </p>
                 <div className="mt-6 pl-4">
@@ -52,19 +48,9 @@ export function HowItWorks() {
                     href={step.ctaHref}
                     variant={step.primary ? "primary" : "outline"}
                     size="sm"
-                    className="h-11 px-5"
+                    className={`h-11 px-5 ${step.primary ? "" : "text-primary-light!"}`}
                   >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    >
-                      <rect x="4" y="10" width="16" height="11" rx="2" />
-                      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-                    </svg>
+                    {step.primary ? <LockIcon className="h-3.5 w-3.5" /> : null}
                     {step.ctaLabel}
                   </Button>
                 </div>

@@ -10,15 +10,17 @@ export function PaymentLogos() {
   return (
     <section id="payment-logos" className="relative overflow-hidden">
       <div className="container-x py-24">
-        <Reveal>
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-sm text-white/70">{PAYMENT_LOGOS.payStationLabel}</span>
-            <span className="text-2xl font-extrabold text-purple-400 italic">
-              Pay<span className="text-white">Station</span>
+        {/* Figma Pay Station 1:11780: 2px #FF8A3D outlined panel, black "folder tab" label
+            (Verified by + PayStation logo) overlapping the top edge. */}
+        <Reveal className="relative mt-16 rounded-[20px] border-2 border-primary-light px-4 pt-12 pb-6 sm:px-10">
+          <div className="absolute -top-15.5 left-6 flex h-21.75 w-52.5 flex-col justify-center gap-0.5 rounded-2xl bg-black px-3.5 sm:left-30">
+            <span className="text-base font-bold text-[#f7f2f2]">
+              {PAYMENT_LOGOS.payStationLabel}
             </span>
-          </p>
+            <Image src="/figma/paystation-badge.png" alt="PayStation" width={183} height={57} />
+          </div>
           <ul
-            className="mt-6 grid grid-cols-4 gap-3 md:grid-cols-8"
+            className="grid grid-cols-4 gap-3 md:grid-cols-8"
             aria-label="PayStation accepted payment methods"
           >
             {PAYMENT_LOGOS.payStationCards.map((card) => (
@@ -36,15 +38,21 @@ export function PaymentLogos() {
           </ul>
         </Reveal>
 
-        <Reveal delayMs={100} className="mt-20">
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-2xl font-semibold text-emerald-400">
+        {/* Figma EPS 1:11940: black panel, two black tabs ("Pay With" + EPS logo). */}
+        <Reveal
+          delayMs={100}
+          className="relative mt-32 rounded-[20px] border-2 border-primary-light bg-black px-4 pt-12 pb-6 sm:px-10"
+        >
+          <div className="absolute -top-19.5 left-6 flex items-end sm:left-30">
+            <span className="flex h-18.75 items-center rounded-2xl bg-black px-3 text-2xl font-bold text-[#0d6b4f] sm:w-52.5 sm:px-4.5 sm:text-[40px]">
               {PAYMENT_LOGOS.epsLabel}
             </span>
-            <span className="text-3xl font-black tracking-tight text-rose-500 italic">EPS</span>
-          </p>
+            <span className="flex h-27 w-40 items-center justify-center rounded-2xl bg-black px-3 sm:w-50">
+              <Image src="/figma/eps-badge.png" alt="EPS" width={178} height={108} />
+            </span>
+          </div>
           <ul
-            className="mt-6 grid grid-cols-4 gap-3 md:grid-cols-7"
+            className="grid grid-cols-4 gap-3 md:grid-cols-7"
             aria-label="EPS accepted payment methods"
           >
             {PAYMENT_LOGOS.epsCards.map((card) => (

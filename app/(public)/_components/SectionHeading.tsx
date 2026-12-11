@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "./Eyebrow";
 import { Reveal } from "./Reveal";
 
 type SectionHeadingProps = {
@@ -18,14 +19,8 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <Reveal className={centered ? "text-center" : "text-left"}>
-      <span className="inline-flex items-center gap-2 text-3 font-semibold tracking-[1.8px] text-primary-light uppercase">
-        <span aria-hidden="true">✦</span>
-        <span className="rounded-full border border-primary/40 bg-black/50 px-3 py-1">
-          {eyebrow}
-        </span>
-        <span aria-hidden="true">✦</span>
-      </span>
-      <h2 className="mt-5 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-white">
+      <Eyebrow align={centered ? "center" : "start"}>{eyebrow}</Eyebrow>
+      <h2 className="mt-2 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">
         {title}
       </h2>
       {description ? (

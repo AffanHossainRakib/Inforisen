@@ -11,7 +11,12 @@ export function BlogCards() {
       <div className="container-x py-24">
         <SectionHeading
           eyebrow={BLOGS_SECTION.eyebrow}
-          title={BLOGS_SECTION.title}
+          title={
+            <>
+              {BLOGS_SECTION.titleBefore}{" "}
+              <span className="text-primary-light">{BLOGS_SECTION.titleAccent}</span>
+            </>
+          }
           description={BLOGS_SECTION.description}
         />
 
@@ -34,10 +39,10 @@ export function BlogCards() {
                     </span>
                   </div>
                   <p className="mt-5 text-xs font-medium text-primary-light">{post.date}</p>
-                  <h3 className="mt-2.5 text-xl leading-7.5 font-semibold text-white transition group-hover:text-primary-light">
+                  <h3 className="mt-2.5 text-xl leading-7.5 font-semibold text-foreground transition group-hover:text-primary-light">
                     {post.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-5.25 text-white/70">{post.excerpt}</p>
+                  <p className="mt-2.5 text-sm leading-5.25 text-foreground/70">{post.excerpt}</p>
                   <a
                     href="#blogs"
                     className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary-light focus-visible:outline-2 focus-visible:outline-primary"

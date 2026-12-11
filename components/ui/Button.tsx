@@ -6,8 +6,8 @@ type Size = "sm" | "md" | "lg";
 const variantClasses: Record<Variant, string> = {
   primary: "btn-linear-gradient text-white hover:text-white border border-transparent",
   outline:
-    "border border-primary/60 bg-black/40 text-white backdrop-blur hover:border-primary hover:bg-primary/10",
-  text: "border border-transparent text-white hover:text-primary-light",
+    "border border-primary/60 bg-background/40 text-foreground backdrop-blur hover:border-primary hover:bg-primary/10",
+  text: "border border-transparent text-foreground hover:text-primary-light",
 };
 
 const sizeClasses: Record<Size, string> = {

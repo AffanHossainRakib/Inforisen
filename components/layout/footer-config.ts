@@ -31,19 +31,13 @@ export const FOOTER = {
   ],
   servicesHeading: "Our Services",
   serviceLinks: [
+    // The six visible in Figma (the other platform rows are hidden layers there).
     "Facebook SMM Panel",
-    "Instagram SMM Panel",
     "Youtube SMM Channel",
     "TikTok SMM Channel",
-    "LinkedIn SMM Channel",
     "X(Twitter) SMM Channel",
     "Telegram SMM Channel",
     "Spotify SMM Channel",
-    "Sound Cloud SMM Channel",
-    "Threads SMM Channel",
-    "Discord SMM Channel",
-    "Traffic SMM Channel",
-    "Shopee SMM Channel",
   ].map((label) => ({ label, href: "#services" })),
   areaHeading: "Service Area",
   areaLinks: [
