@@ -14,8 +14,10 @@ const adaptedBody = (label: string) =>
 const platform = (slug: string, label: string, overrides: Partial<Platform> = {}): Platform => ({
   slug,
   label,
-  iconSrc: `/figma/platform-${slug}.png`,
-  panelArtSrc: `/figma/platform-${slug}.png`,
+  iconSrc: `/figma/platform-icon-${slug}.png`,
+  // Figma only draws the Facebook panel; the others show the tab's 3D icon, exported
+  // full-size from its 3000px source image.
+  panelArtSrc: `/figma/platform-art-${slug}.png`,
   panelTitle: `Best SMM Panel for ${label}`,
   panelBody: adaptedBody(label),
   ctaLabel: `Our ${label} Service`,

@@ -2,8 +2,11 @@
 
 /* Design tokens sampled from Figma Home (see ..docs plan): black page, #231F20 panels,
    primary orange #FF7700, light orange #FF8A3D, button gradient to #FE6511.
-   Theme colours are var-backed (below) so [data-theme="light"] can swap them and
-   [data-on-dark] bands can pin them back to dark; dark values are today's exact hexes. */
+   Theme colours are var-backed (below) so [data-theme="light"] can swap them;
+   dark values are the Figma hexes. */
+/* `light:` utilities apply only when the light theme is on. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -33,6 +36,9 @@
   --text-9: 2.25rem;
   --text-12: 3rem;
 }
+
+/* `light:` utilities apply only when the light theme is on. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
   --font-sans: var(--font-geist);
@@ -72,22 +78,6 @@
   --brand-rose: #be123c;
   --card-from: #fff;
   --card-via: #ffedd5;
-}
-
-/* Intentional dark bands (image sections + transparent header over the hero):
-   pin the variables back to dark for the subtree in both themes. */
-[data-on-dark] {
-  --background: #000;
-  --foreground: #fff;
-  --panel: #231f20;
-  --muted: #d2d2d2;
-  --primary: #ff7700;
-  --primary-light: #ff8a3d;
-  --brand-purple: #c084fc;
-  --brand-emerald: #34d399;
-  --brand-rose: #f43f5e;
-  --card-from: #171212;
-  --card-via: #2b1a10;
 }
 
 html {

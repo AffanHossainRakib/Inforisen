@@ -31,14 +31,17 @@ function LinkList({
  *  columns, social buttons, copyright bar, giant outlined wordmark. */
 export function SiteFooter() {
   return (
-    <footer
-      data-on-dark
-      className="relative overflow-hidden border-t border-foreground/10 bg-background"
-    >
-      <Image src={FOOTER.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
+    <footer className="relative overflow-hidden border-t border-foreground/10 bg-background">
+      <Image
+        src={FOOTER.bgSrc}
+        alt=""
+        fill
+        sizes="1920px"
+        className="object-cover light:opacity-15"
+      />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-black/80 via-black/35 to-black/85"
+        className="absolute inset-0 bg-linear-to-b from-background/80 via-background/35 to-background/85"
       />
 
       <div className="container-x relative pt-20">
@@ -50,7 +53,7 @@ export function SiteFooter() {
               alt={FOOTER.brand}
               width={275}
               height={48}
-              className="drop-shadow-[0_0_2px_#ff8a3d]"
+              className="drop-shadow-[0_0_2px_#ff8a3d] light:brightness-[.4] light:saturate-200"
             />
             <p className="mt-4 max-w-120 text-sm leading-5.25 text-foreground/85">{FOOTER.blurb}</p>
           </div>
@@ -116,9 +119,9 @@ export function SiteFooter() {
           alt=""
           width={1095}
           height={191}
-          className="absolute top-0 left-[21.5%] w-[57%] drop-shadow-[0_0_8px_#ff8a3d]"
+          className="absolute top-0 left-[21.5%] w-[57%] drop-shadow-[0_0_8px_#ff8a3d] light:brightness-[.4] light:saturate-200"
         />
-        <div className="absolute inset-x-0 top-[34%] bottom-0 bg-[repeating-linear-gradient(to_bottom,rgb(255_255_255/0.1)_0_1px,rgb(255_255_255/0.03)_1px_16.666%)] backdrop-blur-[2px]" />
+        <div className="absolute inset-x-0 top-[34%] bottom-0 bg-[repeating-linear-gradient(to_bottom,color-mix(in_srgb,var(--foreground)_10%,transparent)_0_1px,color-mix(in_srgb,var(--foreground)_3%,transparent)_1px_16.666%)] backdrop-blur-[2px]" />
       </div>
     </footer>
   );

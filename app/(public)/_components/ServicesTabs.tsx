@@ -13,8 +13,14 @@ export function ServicesTabs() {
   const active = PLATFORMS[activeIndex] ?? PLATFORMS[0];
 
   return (
-    <section id="services" data-on-dark className="relative overflow-hidden bg-background">
-      <Image src={SERVICES_SECTION.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
+    <section id="services" className="relative overflow-hidden bg-background">
+      <Image
+        src={SERVICES_SECTION.bgSrc}
+        alt=""
+        fill
+        sizes="1920px"
+        className="object-cover light:opacity-15"
+      />
 
       <div className="container-x relative py-24">
         <SectionHeading
@@ -56,7 +62,7 @@ export function ServicesTabs() {
                       className={`inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-xl border px-4 text-base whitespace-nowrap font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
                         selected
                           ? "btn-linear-gradient border-transparent text-white"
-                          : "border-primary/40 bg-black/30 text-white backdrop-blur hover:border-primary hover:bg-primary/10"
+                          : "border-primary/40 bg-background/30 text-foreground backdrop-blur hover:border-primary hover:bg-primary/10"
                       }`}
                     >
                       <Image
@@ -85,7 +91,7 @@ export function ServicesTabs() {
               alt=""
               fill
               sizes="1400px"
-              className="object-cover"
+              className="object-cover light:opacity-15"
             />
             <div className="relative grid items-center gap-8 p-8 sm:p-12 lg:grid-cols-2">
               <Image
@@ -98,7 +104,7 @@ export function ServicesTabs() {
               />
               <div>
                 <h3 className="text-2xl font-semibold text-primary-light">{active.panelTitle}</h3>
-                <p className="mt-4 max-w-150 text-4 leading-[1.6] font-medium text-white/90">
+                <p className="mt-4 max-w-150 text-4 leading-[1.6] font-medium text-foreground/90">
                   {active.panelBody}
                 </p>
                 <Button href="#services" className="mt-7">

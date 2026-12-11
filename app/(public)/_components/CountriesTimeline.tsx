@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 /** Figma Best SMM Panel Provider By Countries 1:11584 — alternating timeline cards. */
 export function CountriesTimeline() {
   return (
-    <section id="countries" data-on-dark className="relative overflow-hidden bg-background">
+    <section id="countries" className="relative overflow-hidden bg-background">
       {/* Figma bg 1:11585 is a radial gradient (orange 30% → clear → orange 30%), not an image. */}
       <div
         aria-hidden="true"
@@ -62,9 +62,9 @@ export function CountriesTimeline() {
                         : "left-12 rounded-l-3xl border-l-2"
                     }`}
                   />
-                  <article className="relative rounded-2xl border border-primary-light/60 bg-[#3a2a22]/80 p-7 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
+                  <article className="relative rounded-2xl border border-primary-light/60 bg-[#3a2a22]/80 p-7 light:bg-panel/80 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
                     <h3 className="text-xl font-semibold text-primary-light">{country.title}</h3>
-                    <p className="mt-3 text-sm leading-5.25 font-medium text-white/90">
+                    <p className="mt-3 text-sm leading-5.25 font-medium text-foreground/90">
                       {country.body}
                     </p>
                   </article>
@@ -75,8 +75,8 @@ export function CountriesTimeline() {
         </div>
 
         <Reveal delayMs={120} className="mx-auto mt-16 max-w-300">
-          <div className="rounded-2xl border border-white/20 bg-white/10 px-8 py-7 text-center backdrop-blur-md">
-            <p className="mx-auto max-w-200 text-sm leading-5.25 font-medium text-white/90">
+          <div className="rounded-2xl border border-foreground/20 bg-foreground/10 px-8 py-7 text-center backdrop-blur-md">
+            <p className="mx-auto max-w-200 text-sm leading-5.25 font-medium text-foreground/90">
               {COUNTRIES_SECTION.summary}{" "}
               <span className="font-semibold text-primary-light">
                 {COUNTRIES_SECTION.summaryAccent}

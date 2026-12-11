@@ -9,7 +9,6 @@ export function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      data-on-dark
       className="relative overflow-hidden"
       style={{
         background:
@@ -18,12 +17,12 @@ export function WhyChooseUs() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-black/70 via-transparent to-black/70"
+        className="absolute inset-0 bg-linear-to-b from-background/70 via-transparent to-background/70"
       />
       <div className="container-x relative py-24 text-center">
         <Reveal>
           <Eyebrow>{WHY_CHOOSE_US.eyebrow}</Eyebrow>
-          <h2 className="mt-5 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-white">
+          <h2 className="mt-5 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">
             {WHY_CHOOSE_US.title}
           </h2>
         </Reveal>

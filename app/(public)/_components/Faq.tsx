@@ -10,19 +10,25 @@ import { Reveal } from "./Reveal";
 /** Figma FAQ 1:11641 — intro left, accordion right, first item open. */
 export function Faq() {
   return (
-    <section id="faq" data-on-dark className="relative overflow-hidden bg-background">
-      <Image src={FAQ_SECTION.bgSrc} alt="" fill sizes="1920px" className="object-cover" />
+    <section id="faq" className="relative overflow-hidden bg-background">
+      <Image
+        src={FAQ_SECTION.bgSrc}
+        alt=""
+        fill
+        sizes="1920px"
+        className="object-cover light:opacity-15"
+      />
       {/* Figma 1:11642: photo with a solid black fill at 85% on top. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-black/85" />
+      <div aria-hidden="true" className="absolute inset-0 bg-background/85" />
       <div className="container-x relative grid items-start gap-12 py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Reveal>
           <Eyebrow>{FAQ_SECTION.eyebrow}</Eyebrow>
-          <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-white">
+          <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">
             <span className="text-primary-light">{FAQ_SECTION.titleLine1}</span>
             <br />
             {FAQ_SECTION.titleLine2}
           </h2>
-          <p className="mt-5 max-w-70 text-sm leading-5.25 font-medium text-white/85">
+          <p className="mt-5 max-w-70 text-sm leading-5.25 font-medium text-foreground/85">
             {FAQ_SECTION.body}
           </p>
           <Button href={FAQ_SECTION.cta.href} className="mt-8">

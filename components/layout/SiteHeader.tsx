@@ -52,10 +52,8 @@ export function SiteHeader() {
   };
 
   return (
-    // Unscrolled the header sits on the dark hero band, so pin dark variables
-    // for its subtree; scrolled it becomes a translucent themed bar.
+    // Transparent over the hero; once scrolled it becomes a translucent themed bar.
     <header
-      {...(scrolled ? {} : { "data-on-dark": "" })}
       className={`fixed inset-x-0 top-0 z-50 transition-colors ${
         scrolled
           ? "border-b border-foreground/10 bg-background/80 backdrop-blur-md"
