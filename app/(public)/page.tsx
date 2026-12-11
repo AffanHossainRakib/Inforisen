@@ -24,7 +24,7 @@ import { WhyChooseUs } from "./_components/WhyChooseUs";
  */
 /** Figma Home leaves a 150px black gap between section groups (desktop design only). */
 function GroupGap() {
-  return <div aria-hidden="true" className="hidden h-[150px] lg:block" />;
+  return <div aria-hidden="true" className="hidden h-37.5 lg:block" />;
 }
 
 export default function HomePage() {

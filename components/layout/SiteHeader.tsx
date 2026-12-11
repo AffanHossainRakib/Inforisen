@@ -92,7 +92,7 @@ export function SiteHeader() {
             aria-checked={dark}
             aria-label="Dark theme"
             onClick={onToggleTheme}
-            className="relative h-8 w-15.5 shrink-0 overflow-hidden rounded-full bg-[#f7f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="relative h-8 w-15.5 shrink-0 overflow-hidden rounded-full bg-panel-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {/* Figma Toggle 1:12123: desert illustration track, sun knob (dark = right). */}
             <Image

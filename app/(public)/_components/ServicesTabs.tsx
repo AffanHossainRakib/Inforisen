@@ -22,7 +22,7 @@ export function ServicesTabs() {
         className="object-cover light:opacity-15"
       />
 
-      <div className="container-x relative py-24 lg:pt-[87px] lg:pb-[81px]">
+      <div className="container-x relative py-24 lg:pt-21.75 lg:pb-20.25">
         <SectionHeading
           eyebrow={SERVICES_SECTION.eyebrow}
           title={
@@ -40,7 +40,7 @@ export function ServicesTabs() {
           <div
             role="tablist"
             aria-label="SMM platforms"
-            className="-mx-6 mt-12 flex gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:block sm:space-y-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+            className="-mx-6 mt-12 flex gap-3 overflow-x-auto px-6 pb-2 scrollbar-none sm:mx-0 sm:block sm:space-y-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
           >
             {[PLATFORMS.slice(0, 6), PLATFORMS.slice(6)].map((row, rowIndex) => (
               <div

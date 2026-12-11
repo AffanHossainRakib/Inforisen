@@ -48,7 +48,7 @@ export function Testimonials() {
 
   return (
     <section id="testimonials" className="relative overflow-hidden">
-      <div className="pt-24 pb-10 lg:pt-4 lg:pb-[34px]">
+      <div className="pt-24 pb-10 lg:pt-4 lg:pb-8.5">
         <div className="container-x">
           <SectionHeading
             eyebrow={TESTIMONIALS_SECTION.eyebrow}
@@ -70,7 +70,7 @@ export function Testimonials() {
           ref={trackRef}
           onScroll={onScroll}
           aria-label="Client testimonials carousel"
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] scrollbar-width:none [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
+          className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] scrollbar-none [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary"
         >
           {TESTIMONIALS.map((item) => (
             <figure key={item.id} className="w-[85vw] max-w-127.5 shrink-0 snap-center">

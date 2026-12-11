@@ -12,7 +12,7 @@ export function CountriesTimeline() {
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(farthest-corner_at_100%_99%,rgb(255_138_61/0.3),transparent_50%,rgb(255_138_61/0.3))]"
       />
-      <div className="container-x relative py-24 lg:pt-[86px] lg:pb-[103px]">
+      <div className="container-x relative py-24 lg:pt-21.5 lg:pb-25.75">
         <SectionHeading
           eyebrow={COUNTRIES_SECTION.eyebrow}
           title={

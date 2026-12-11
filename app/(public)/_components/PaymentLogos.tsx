@@ -44,7 +44,7 @@ export function PaymentLogos() {
             (Verified by + PayStation logo) overlapping the top edge. */}
         <Reveal className="relative mt-16 rounded-[20px] border-2 border-primary-light px-4 pt-12 pb-6 sm:px-10">
           <div className="absolute -top-15.5 left-6 flex h-21.75 w-52.5 flex-col justify-center gap-0.5 rounded-2xl bg-background px-3.5 sm:left-30">
-            <span className="text-base font-bold text-[#f7f2f2] light:text-foreground">
+            <span className="text-base font-bold text-panel-light light:text-foreground">
               {PAYMENT_LOGOS.payStationLabel}
             </span>
             <Image src="/figma/paystation-badge.png" alt="PayStation" width={183} height={57} />

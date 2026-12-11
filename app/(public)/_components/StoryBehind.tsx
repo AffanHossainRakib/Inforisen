@@ -16,7 +16,7 @@ export function StoryBehind() {
         fill
         className="pointer-events-none object-cover object-top"
       />
-      <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:pt-[90px] lg:pb-[85px]">
+      <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:pt-22.5 lg:pb-21.25">
         <Reveal>
           <Eyebrow>{STORY.eyebrow}</Eyebrow>
           <h2 className="mt-6 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

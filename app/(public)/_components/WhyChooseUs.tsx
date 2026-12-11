@@ -17,7 +17,7 @@ export function WhyChooseUs() {
             "conic-gradient(from 200deg at 50% 120%, #ff7700 0deg, #ffb37a 24deg, #e85d04 52deg, #ff8a3d 84deg, #c2410c 120deg, #ff7700 160deg, #7c2d12 200deg, #ff8a3d 250deg, #e85d04 300deg, #ff7700 360deg)",
         }}
       />
-      <div className="container-x relative py-24 text-center lg:pt-[86px] lg:pb-[102px]">
+      <div className="container-x relative py-24 text-center lg:pt-21.5 lg:pb-25.5">
         <Reveal>
           <Eyebrow>{WHY_CHOOSE_US.eyebrow}</Eyebrow>
           <h2 className="mt-5 font-mono text-7 leading-[1.4] font-medium tracking-[-1.12px] text-foreground">

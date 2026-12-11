@@ -43,7 +43,7 @@ export function SiteFooter() {
         }}
       />
 
-      <div className="container-x relative pt-20 lg:pt-[143px]">
+      <div className="container-x relative pt-20 lg:pt-35.75">
         <div className="flex flex-wrap items-start justify-between gap-8">
           <div>
             {/* Figma logo 1:12514: outlined wordmark, cream→orange stroke, orange glow. */}

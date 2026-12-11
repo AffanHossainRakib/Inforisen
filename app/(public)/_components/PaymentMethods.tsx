@@ -8,7 +8,7 @@ import { SectionHeading } from "./SectionHeading";
 export function PaymentMethods() {
   return (
     <section id="payments" className="relative overflow-hidden">
-      <div className="container-x relative py-24 text-center lg:pt-1.5 lg:pb-[106px]">
+      <div className="container-x relative py-24 text-center lg:pt-1.5 lg:pb-26.5">
         <SectionHeading
           eyebrow={PAYMENT_METHODS.eyebrow}
           title={

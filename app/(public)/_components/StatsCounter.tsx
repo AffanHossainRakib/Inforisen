@@ -81,7 +81,7 @@ export function StatsCounter() {
         aria-hidden="true"
         className="flare pointer-events-none absolute inset-y-0 right-0 w-1/2 translate-x-1/3"
       />
-      <div ref={ref} className="container-x relative py-16 lg:pt-[134px] lg:pb-5">
+      <div ref={ref} className="container-x relative py-16 lg:pt-33.5 lg:pb-5">
         <Reveal>
           <ul className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {STATS.slice(0, 4).map((stat, index) => (
