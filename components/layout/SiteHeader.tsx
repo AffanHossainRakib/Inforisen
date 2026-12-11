@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import { LockIcon } from "@/components/ui/LockIcon";
 import { resolveTheme, THEME_STORAGE_KEY, toggleTheme } from "@/lib/theme";
 import { NAV_ITEMS } from "./nav-config";
@@ -79,11 +79,14 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <Button href="#home" variant="text" size="sm" className="hidden sm:inline-flex">
+        <div className="flex items-center gap-5">
+          <a
+            href="#home"
+            className="hidden items-center gap-1.5 text-sm leading-normal font-semibold text-foreground transition hover:text-primary-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
+          >
             <LockIcon />
             Sign Up
-          </Button>
+          </a>
 
           <button
             type="button"
@@ -91,14 +94,31 @@ export function SiteHeader() {
             aria-checked={dark}
             aria-label="Dark theme"
             onClick={onToggleTheme}
-            className="relative h-8 w-15.5 shrink-0 rounded-full border border-primary/50 bg-panel transition focus-visible:outline-2 focus-visible:outline-primary"
+            className="relative h-8 w-15.5 shrink-0 overflow-hidden rounded-full bg-[#f7f2f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
+            {/* Figma Toggle 1:12123: desert illustration track, sun knob (dark = right). */}
+            <Image
+              src="/figma/toggle-desert-v2.jpg"
+              alt=""
+              fill
+              sizes="62px"
+              className="object-cover"
+            />
             <span
               aria-hidden="true"
-              className={`absolute top-1/2 h-6.5 w-6.5 -translate-y-1/2 rounded-full bg-linear-to-b from-primary-light to-primary-deep shadow-sm ${
-                mounted ? "transition-all duration-300 motion-reduce:transition-none" : ""
-              } ${dark ? "left-8" : "left-0.75"}`}
-            />
+              className={`absolute top-0.5 size-7 overflow-hidden rounded-full shadow-[0_4.8px_9.6px_rgba(0,0,0,0.15)] ${
+                mounted ? "transition-[left] duration-300 motion-reduce:transition-none" : ""
+              } ${dark ? "left-8" : "left-0.5"}`}
+            >
+              {/* Figma's knob is a GIF of the rays turning; a slow spin of the still frame matches it. */}
+              <Image
+                src="/figma/toggle-sun.png"
+                alt=""
+                width={28}
+                height={28}
+                className="animate-[spin_12s_linear_infinite] motion-reduce:animate-none"
+              />
+            </span>
           </button>
 
           <button
