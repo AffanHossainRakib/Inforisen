@@ -91,16 +91,70 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Figma Button-DarkMode gradient (Button-DarkMode 1:9569) */
+/* Figma Button-DarkMode (main 1:9378, hero instance 1:9576): vertical
+   #FF8A3D -> #FE6511 fill, 1px inside gradient stroke (#FE6511/50% ->
+   #FF8A3D/50%; its radial-white second stroke is covered by the peach inner
+   shadows), drop shadows #FF8A3D 16% @0,4 r4 + 20% @0,24.72 r32.26, inner
+   shadows #FFEDDB spread 2 @0,1 r4/r16. The border-box layer under the
+   padding-box fill is the CSS gradient-border trick. */
 .btn-linear-gradient {
-  background-image: linear-gradient(180deg, #ff8a3d 0%, #fe6511 100%);
+  border: 1px solid transparent;
+  /* Fill layer first (on top, clipped to padding-box); the border-box
+     gradient underneath shows only through the 1px transparent border. */
+  background:
+    linear-gradient(180deg, #ff8a3d 0%, #fe6511 100%) padding-box,
+    linear-gradient(180deg, rgb(254 101 17 / 0.5), rgb(255 138 61 / 0.5)) border-box;
+  /* Figma inner shadows are top-only (offset 0,1 + spread 2); the negative
+     spread inset recipe keeps the peach band on the top edge only, and the
+     last inset reproduces the radial-white stroke's thin bottom line. */
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 8px 24px rgb(255 119 0 / 0.35);
+    inset 0 6px 4px -2px #ffeddb,
+    inset 0 18px 16px -10px rgb(255 237 219 / 0.6),
+    inset 0 -1px 1px rgb(255 255 255 / 0.55),
+    0 4px 4px rgb(255 138 61 / 0.16),
+    0 24.72px 32.26px rgb(255 138 61 / 0.2);
 }
 
 .btn-linear-gradient:hover {
-  background-image: linear-gradient(180deg, #ff9a55 0%, #ff6f1f 100%);
+  filter: brightness(1.06);
+}
+
+/* Figma hero outline tab (1:9577): no fill, 1px diagonal gradient stroke
+   #FDF5A6 -> #FF8A3D at 70% (106deg = its handle vector on a 200x56 box).
+   Interior is the page colour, matching Figma's transparent-over-black. */
+.btn-gradient-outline {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(106deg, rgb(253 245 166 / 0.7), rgb(255 138 61 / 0.7)) border-box;
+}
+
+.btn-gradient-outline:hover {
+  background:
+    linear-gradient(rgb(255 119 0 / 0.12), rgb(255 119 0 / 0.12)) padding-box,
+    linear-gradient(var(--background), var(--background)) padding-box,
+    linear-gradient(106deg, #fdf5a6, #ff8a3d) border-box;
+}
+
+/* Figma buttons carry a TILE image fill (22604965…) at LINEAR_DODGE 40% —
+   the speckle in the design. The exact tile asset could not be re-exported
+   (Figma API 403 on the current token), so it is recreated as SVG turbulence:
+   gamma-darkened so only bright speckles lift the colour, like dodge. */
+.btn-noise {
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='gamma' amplitude='1' exponent='3'/%3E%3CfeFuncG type='gamma' amplitude='1' exponent='3'/%3E%3CfeFuncB type='gamma' amplitude='1' exponent='3'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+  opacity: 0.4;
 }
 
 /* Soft orange flare behind sections (Figma radial ellipses) — recreated in CSS,

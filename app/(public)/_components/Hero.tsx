@@ -39,12 +39,13 @@ export function Hero() {
             {HERO.support}
           </p>
           <p className="mt-3 max-w-xl text-4 leading-[1.6] font-medium text-muted">{HERO.offer}</p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Button href={HERO.primaryCta.href} className="min-w-45">
+          {/* Figma frame 1:9575: fixed 206x56 + 200x56 buttons, 12px gap */}
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button href={HERO.primaryCta.href} className="w-51.5 shrink-0">
               <LockIcon />
               {HERO.primaryCta.label}
             </Button>
-            <Button href={HERO.secondaryCta.href} variant="outline" className="min-w-45">
+            <Button href={HERO.secondaryCta.href} variant="outline" className="w-50 shrink-0">
               {HERO.secondaryCta.label}
             </Button>
           </div>
