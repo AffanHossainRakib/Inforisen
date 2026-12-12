@@ -145,6 +145,26 @@ body {
   isolation: isolate;
 }
 
+/* Testimonial cards (Figma Sub Container 1:12312) carry the same speckle
+   texture image at 20% over their gradient fill — recreated with the same
+   turbulence tile as .btn-noise, on ::before so blockquote's ::after tip
+   stays on top. */
+.card-noise {
+  position: relative;
+}
+
+.card-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='gamma' amplitude='1' exponent='3'/%3E%3CfeFuncG type='gamma' amplitude='1' exponent='3'/%3E%3CfeFuncB type='gamma' amplitude='1' exponent='3'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+  opacity: 0.2;
+}
+
 .btn-noise::after {
   content: "";
   position: absolute;
