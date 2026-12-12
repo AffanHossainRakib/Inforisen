@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter, Poetsen_One } from "next/font/google";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 import { SITE } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -81,7 +82,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static local constant from lib/theme (no user input); Next.js 16 flash-prevention guide pattern */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ScrollToTopButton />
+      </body>
     </html>
   );
 }
