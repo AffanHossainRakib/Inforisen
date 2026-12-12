@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { LockIcon } from "@/components/ui/LockIcon";
 import { AFFILIATE } from "../_config/benefits";
 import { Eyebrow } from "./Eyebrow";
+import { RaysBackground } from "./RaysBackground";
 import { Reveal } from "./Reveal";
 
 /** Figma Affiliate & Child Panel 1:11215. */
@@ -10,12 +11,7 @@ export function AffiliatePanel() {
   return (
     <section id="affiliate" className="relative overflow-hidden">
       {/* Figma bg 1:11216: same light-ray group as the Story section. */}
-      <Image
-        src="/figma/rays-bg.svg"
-        alt=""
-        fill
-        className="pointer-events-none object-cover object-top"
-      />
+      <RaysBackground />
       <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:pt-11 lg:pb-15.5">
         <Reveal>
           <Eyebrow>{AFFILIATE.eyebrow}</Eyebrow>

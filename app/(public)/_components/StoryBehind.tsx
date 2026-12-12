@@ -3,19 +3,15 @@ import { Button } from "@/components/ui/Button";
 import { LockIcon } from "@/components/ui/LockIcon";
 import { STORY } from "../_config/sections";
 import { Eyebrow } from "./Eyebrow";
+import { RaysBackground } from "./RaysBackground";
 import { Reveal } from "./Reveal";
 
 /** Figma SMM Panel Services Provider / Story 1:10817. */
 export function StoryBehind() {
   return (
     <section id="story" className="relative overflow-hidden">
-      {/* Figma bg 1:10819: blurred light rays + fading grid, exported as SVG. */}
-      <Image
-        src="/figma/rays-bg.svg"
-        alt=""
-        fill
-        className="pointer-events-none object-cover object-top"
-      />
+      {/* Figma bg 1:10819: blurred light rays (see RaysBackground). */}
+      <RaysBackground />
       <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-2 lg:pt-22.5 lg:pb-21.25">
         <Reveal>
           <Eyebrow>{STORY.eyebrow}</Eyebrow>
