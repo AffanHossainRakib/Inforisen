@@ -22,10 +22,9 @@ export function Hero() {
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-r from-background/70 via-background/20 to-transparent"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-t from-background via-transparent to-background/40"
-      />
+      {/* No bottom fade: Figma's hero bg is a solid #231F20 panel (1:9527)
+          ending in a hard edge against the black sections below — that
+          distinction is part of the design, so the panel runs to the edge. */}
 
       <div className="container-x relative grid items-center gap-10 pt-36 pb-20 lg:grid-cols-2 lg:pt-34 lg:pb-24.75">
         <Reveal>
