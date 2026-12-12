@@ -39,6 +39,34 @@ export const TESTIMONIALS = [
     role: "Business Owner",
     avatarSrc: "/figma/avatar-4.png",
   },
+  {
+    id: "emily-1",
+    quote: QUOTE,
+    name: "Emily",
+    role: "Social Media Influencer",
+    avatarSrc: "/figma/avatar-emily.png",
+  },
+  {
+    id: "zin-1",
+    quote: QUOTE,
+    name: "Zin Min Khant",
+    role: "Business Owner",
+    avatarSrc: "/figma/avatar-zin.png",
+  },
+  {
+    id: "emily-2",
+    quote: QUOTE,
+    name: "Emily",
+    role: "Social Media Influencer",
+    avatarSrc: "/figma/avatar-3.png",
+  },
+  {
+    id: "zin-2",
+    quote: QUOTE,
+    name: "Zin Min Khant",
+    role: "Business Owner",
+    avatarSrc: "/figma/avatar-4.png",
+  },
 ];
 
 export const COUNTRIES_SECTION = {
