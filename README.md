@@ -1,8 +1,10 @@
 # Inforisen — SMM Panel Landing Page
 
+![Inforisen — World's Best and Cheapest SMM Panel Services Provider](app/opengraph-image.png)
+
 A pixel-matched, responsive and animated recreation of the Inforisen landing page from the Figma design, built for the Inforisen frontend intern task.
 
-**Live:** _add the Vercel URL here_
+**Live:** https://inforisen-tan.vercel.app/
 
 ## Stack
 
