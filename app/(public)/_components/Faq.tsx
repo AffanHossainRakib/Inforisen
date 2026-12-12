@@ -16,7 +16,7 @@ export function Faq() {
         alt=""
         fill
         sizes="1920px"
-        className="object-cover light:opacity-15"
+        className="-scale-x-100 object-cover light:opacity-15"
       />
       {/* Figma 1:11642: photo with a solid black fill at 85% on top. */}
       <div aria-hidden="true" className="absolute inset-0 bg-background/85" />

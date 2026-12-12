@@ -3,6 +3,35 @@ import { COUNTRIES, COUNTRIES_SECTION } from "../_config/feedback";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
+/** Figma bracket Vector33 (e.g. 1:11628): 180x248 open-sided rounded rect,
+ *  6px stroke, horizontal gradient transparent -> #FDF5A6 -> #FF8A3D at 70%. */
+function Bracket({ side }: { side: "left" | "right" }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute -top-6 hidden h-62 w-45 md:block ${
+        side === "left" ? "-right-6" : "-left-6 -scale-x-100"
+      }`}
+    >
+      <svg viewBox="0 0 180 248" className="h-full w-full" fill="none">
+        <defs>
+          <linearGradient id="countries-bracket" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0.08" stopColor="#fdf5a6" stopOpacity="0" />
+            <stop offset="0.71" stopColor="#fdf5a6" />
+            <stop offset="1" stopColor="#ff8a3d" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M3 3 H153 A24 24 0 0 1 177 27 V221 A24 24 0 0 1 153 245 H3"
+          stroke="url(#countries-bracket)"
+          strokeWidth="6"
+          opacity="0.7"
+        />
+      </svg>
+    </span>
+  );
+}
+
 /** Figma Best SMM Panel Provider By Countries 1:11584 — alternating timeline cards. */
 export function CountriesTimeline() {
   return (
@@ -27,7 +56,7 @@ export function CountriesTimeline() {
         <div className="relative mx-auto mt-16 max-w-300">
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-4 w-0.5 bg-linear-to-b from-transparent via-primary to-transparent md:left-1/2"
+            className="absolute top-0 bottom-0 left-4 w-1 bg-[linear-gradient(to_bottom,rgb(253_245_166/0.7),rgb(255_138_61/0.7))] md:left-1/2"
           />
           <ol className="space-y-8">
             {COUNTRIES.map((country, index) => (
@@ -41,28 +70,22 @@ export function CountriesTimeline() {
                 >
                   <span
                     aria-hidden="true"
-                    className={`absolute top-8 left-4 z-10 h-6 w-6 -translate-x-1/2 rounded-full border-2 border-background bg-primary-light shadow-sm md:top-1/2 md:-translate-y-1/2 ${
+                    className={`absolute top-8 left-4 z-10 h-6 w-6 -translate-x-1/2 rounded-full bg-primary-light md:top-1/2 md:-translate-y-1/2 ${
                       country.side === "left"
                         ? "md:left-auto md:-right-3 md:translate-x-0"
                         : "md:-left-3 md:translate-x-0"
                     }`}
                   />
-                  {/* Figma: dotted connector from card to dot + orange bracket behind the card. */}
+                  {/* Figma: 64px gradient connector from card to dot + gradient
+                      bracket behind the card's centre-facing edge. */}
                   <span
                     aria-hidden="true"
-                    className={`absolute top-1/2 hidden w-16 border-t-2 border-dotted border-primary-light/80 md:block ${
+                    className={`absolute top-1/2 hidden h-px w-16 bg-[linear-gradient(to_right,#faf180,#ff8a3d)] opacity-70 md:block ${
                       country.side === "left" ? "right-0" : "left-0"
                     }`}
                   />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -inset-y-3 hidden w-1/3 border-y-2 border-primary-light md:block ${
-                      country.side === "left"
-                        ? "right-12 rounded-r-3xl border-r-2"
-                        : "left-12 rounded-l-3xl border-l-2"
-                    }`}
-                  />
-                  <article className="relative rounded-2xl border border-primary-light/60 bg-white/5 p-7 light:bg-panel/80 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary">
+                  <article className="country-card relative rounded-2xl border border-transparent p-7 transition duration-300 hover:-translate-y-1">
+                    <Bracket side={country.side} />
                     <h3 className="text-xl font-semibold text-primary-light">{country.title}</h3>
                     <p className="mt-3 text-sm leading-5.25 font-medium text-foreground/90">
                       {country.body}
@@ -75,7 +98,7 @@ export function CountriesTimeline() {
         </div>
 
         <Reveal delayMs={120} className="mx-auto mt-16 max-w-300">
-          <div className="rounded-2xl border border-foreground/20 bg-foreground/10 px-8 py-7 text-center backdrop-blur-md">
+          <div className="rounded-2xl bg-white/5 px-8 py-7 text-center light:bg-panel/80">
             <p className="mx-auto max-w-200 text-sm leading-5.25 font-medium text-foreground/90">
               {COUNTRIES_SECTION.summary}{" "}
               <span className="font-semibold text-primary-light">
