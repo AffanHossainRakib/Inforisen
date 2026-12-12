@@ -53,7 +53,7 @@ export const SERVICES_SECTION = {
   titleAfter: "for Your Brand Success",
   description:
     "Our social media marketing panel services cover every major platform at prices starting at $0.01. Resellers, creators, and businesses use our panel to grow their follower base, increase engagement, and drive conversions without overspending on social media marketing.",
-  bgSrc: "/figma/services-bg.png",
+  bgSrc: "/figma/services-bg-grey-v2.png",
   panelBgSrc: "/figma/services-panel-bg.png",
   viewMoreCta: { label: "View More Services & Prices", href: "#services" },
 };

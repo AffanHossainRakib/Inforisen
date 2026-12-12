@@ -8,9 +8,11 @@ import { SectionHeading } from "./SectionHeading";
 export function AdvantagesGrid() {
   return (
     <section id="advantages" className="relative overflow-hidden">
+      {/* Figma Bg 1:10894: blurred orange vectors occupy the top 1470px of the
+          1607px section (91.5%), centred horizontally. */}
       <div
         aria-hidden="true"
-        className="flare pointer-events-none absolute inset-y-0 left-1/2 h-full w-[120%] -translate-x-1/2 opacity-60"
+        className="flare pointer-events-none absolute top-0 left-1/2 h-[91.5%] w-[150%] -translate-x-1/2 opacity-60"
       />
       <div className="container-x relative py-24 lg:pt-10 lg:pb-8.5">
         <SectionHeading

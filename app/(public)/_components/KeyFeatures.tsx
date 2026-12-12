@@ -19,13 +19,17 @@ export function KeyFeatures({ id = "features" }: { id?: string }) {
 
   return (
     <section id={id} className="relative overflow-hidden">
+      {/* Figma BG 1:10749: two 600px ellipses at 15% opacity, blur 200 —
+          left edge centred ~614px down, right edge at the top (centre ~300px).
+          The divs are centred on those points; opacity-30 brings the shared
+          .flare gradient (55% peak) down to Figma's ~15%. */}
       <div
         aria-hidden="true"
-        className="flare pointer-events-none absolute top-1/3 -left-40 h-160 w-160"
+        className="flare pointer-events-none absolute top-1/3 -left-80 h-160 w-160 opacity-30"
       />
       <div
         aria-hidden="true"
-        className="flare pointer-events-none absolute -right-40 bottom-0 h-160 w-160"
+        className="flare pointer-events-none absolute -top-5 -right-80 h-160 w-160 opacity-30"
       />
       <div className="container-x relative py-24 lg:pt-21.25 lg:pb-68.75">
         <SectionHeading

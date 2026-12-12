@@ -52,12 +52,13 @@ export function SiteHeader() {
   };
 
   return (
-    // Transparent over the hero; once scrolled it becomes a translucent themed bar.
+    // Figma header 1:12089 is a white/4 glass bar; unscrolled it keeps that
+    // tint over the hero, once scrolled it becomes a themed translucent bar.
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors ${
         scrolled
           ? "border-b border-foreground/10 bg-background/80 backdrop-blur-md"
-          : "bg-transparent"
+          : "bg-white/4 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex h-22 max-w-350 items-center justify-between px-6">

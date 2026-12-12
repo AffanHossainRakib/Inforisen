@@ -13,14 +13,29 @@ export function ServicesTabs() {
   const active = PLATFORMS[activeIndex] ?? PLATFORMS[0];
 
   return (
-    <section id="services" className="relative overflow-hidden bg-background">
-      <Image
-        src={SERVICES_SECTION.bgSrc}
-        alt=""
-        fill
-        sizes="1920px"
-        className="object-cover light:opacity-15"
-      />
+    <section id="services" className="relative bg-background">
+      {/* Figma BG 1:9697 (1920x1263, top-aligned, unclipped — bleeds 58px below
+          the 1205px section): a #D9D9D9 rect with the texture blended
+          Luminosity over it (1:9699), group opacity 20% in Figma. That stack
+          reads as a neutral dark-grey texture there, so
+          services-bg-grey-v2.png is the exported texture converted to greyscale
+          (its own luminance, no boost) and shown at the group's 20%; the raw
+          export's purple cast composited to near-black plum instead. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-full opacity-20 lg:h-[104.8%]">
+        <Image
+          src={SERVICES_SECTION.bgSrc}
+          alt=""
+          fill
+          sizes="1920px"
+          className="object-cover object-top"
+        />
+      </div>
+
+      {/* Figma Div top/bottom 1:9701/1:9799: 1px container-width line,
+          transparent -> #FF7700 at 50% -> transparent, soft gold shadow. */}
+      <div aria-hidden="true" className="container-x relative">
+        <div className="h-px bg-[linear-gradient(to_right,transparent,#ff7700_50%,transparent)] shadow-[0_4px_16px_#c8a15e]" />
+      </div>
 
       <div className="container-x relative py-24 lg:pt-21.75 lg:pb-20.25">
         <SectionHeading
@@ -120,6 +135,10 @@ export function ServicesTabs() {
             </Button>
           </div>
         </Reveal>
+      </div>
+
+      <div aria-hidden="true" className="container-x relative">
+        <div className="h-px bg-[linear-gradient(to_right,transparent,#ff7700_50%,transparent)] shadow-[0_4px_16px_#c8a15e]" />
       </div>
     </section>
   );

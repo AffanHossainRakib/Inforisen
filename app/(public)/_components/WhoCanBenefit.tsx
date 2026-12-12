@@ -11,12 +11,14 @@ import { Reveal } from "./Reveal";
 export function WhoCanBenefit() {
   return (
     <section id="benefits" className="relative overflow-hidden bg-background">
+      {/* Figma BG 1:11132 is 1920x1283 (taller than the 932px section, clipped
+          at its bottom) — top-aligned so the wave lines start at the top. */}
       <Image
         src={BENEFITS.bgSrc}
         alt=""
         fill
         sizes="1920px"
-        className="object-cover light:opacity-15"
+        className="object-cover object-top light:opacity-15"
       />
       <div className="container-x relative grid items-start gap-12 py-24 lg:pt-49.5 lg:pb-49.25 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <Reveal>
